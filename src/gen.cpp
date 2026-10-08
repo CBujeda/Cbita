@@ -3,9 +3,9 @@
 #include <vector>
 #include <unordered_map>
 #include <functional>
-#include <filesystem>
-#include <fstream>
-namespace fs = std::filesystem; // Alias
+#include <ctime>
+#include <cstdlib>
+#include "utils/fileUtils.hpp"
 
 // Definimos la firma (plantilla) que tendrán todas nuestras funciones de comandos.
 // Todas recibirán una lista de argumentos (excluyendo el nombre del propio programa y comando).
@@ -13,16 +13,12 @@ using CommandFunc = std::function<void(const std::vector<std::string_view>&)>;
 
 // --- Utils ---
 
-bool guardarArchivo(const fs::path& rutaDirectorio, std::string_view nombreArchivo, std::string_view contenido) {
-    fs::path rutaCompleta = rutaDirectorio / nombreArchivo;
-    std::ofstream archivo(rutaCompleta);
-    if (archivo.is_open()) {
-        archivo << contenido;
-        return true; 
-    } 
-    
-    std::cerr << "Error: No se pudo crear o abrir el archivo en la ruta: " << rutaCompleta << '\n';
-    return false;
+/**
+    Metodo el cual devuelve un número aleatorio en el rango
+    inclusivo [min, max]
+*/
+int aleatoyRange(int min, int max){
+    return std::rand() % (max - min + 1) + min;
 }
 
 
@@ -56,7 +52,7 @@ void cmd_genhtml(const std::vector<std::string_view>& args) {
 
 </body>)";
     std::string_view name = args[0];
-    if (guardarArchivo(".", name, text)) {
+    if (Utils::savefile(".", name, text)) {
         std::cout << "Generando plantilla HTML en: " << name << std::endl;
     }else {
         std::cerr << "" << std::endl;
@@ -64,7 +60,8 @@ void cmd_genhtml(const std::vector<std::string_view>& args) {
 }
 
 void cmd_genpass(const std::vector<std::string_view>& args) {
-    // genpass no necesita argumentos, así que los ignoramos
+
+    
     std::cout << "Tu nueva contraseña es: xYz789#PqW\n"; 
 }
 
@@ -86,6 +83,7 @@ const std::unordered_map<std::string_view, CommandFunc> comandos = {
 
 
 int main(int argc, char* argv[]) {
+    std::srand(std::time(nullptr));    // Inicializamos la semilla de tiempo
     if (argc < 2) {
         std::cerr << "Falta el comando. Usa '" << argv[0] << " help' para ver las opciones.\n";
         return 1;
