@@ -2,6 +2,7 @@
 #define TERMINAL_HPP
 
 #include <string>
+#include <iostream>
 
 namespace cbitui{
 
@@ -16,7 +17,7 @@ namespace cbitui{
         *    @brief Metodo el cual limpia la pantalla de
         *    la terminal
         */
-        static void clean();
+        static void clear();
         
         /**
         *    @brief Coloca el cursor en una posición determinada
