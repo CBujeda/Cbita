@@ -1,5 +1,4 @@
-#include "exeInfo.hpp"
-#include <string>
+#include "utils/exeInfo.hpp"
 
 // Dependencias según el Sistema Operativo
 #ifdef _WIN32

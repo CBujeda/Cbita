@@ -1,4 +1,4 @@
-#include "terminal.hpp"
+#include "utils/cbitui/terminal.hpp"
 namespace cbitui{        
         
     

@@ -1,7 +1,10 @@
 #ifndef TERMINAL_SESSION_HPP
 #define TERMINAL_SESSION_HPP
-#include <string>
+
+#include "utils/cbitui/terminal.hpp"
 #include <termios.h>
+#include <unistd.h>
+#include <string>
 
 namespace cbitui{
     
