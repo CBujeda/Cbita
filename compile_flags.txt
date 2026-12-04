@@ -1,4 +1,5 @@
--std=c++15
+-std=c++17
 -I./include
 -Wall
+-Wextra
 -O2
