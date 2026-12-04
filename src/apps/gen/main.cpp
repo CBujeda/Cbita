@@ -8,10 +8,53 @@
 #include "core/command.hpp"
 #include "core/fs_helper.hpp"
 #include "generators/files/file_generator.hpp"
+#include "generators/projects/project_generator.hpp"
+#include "utils/cliCompletion.hpp"
+
+namespace {
+
+Utils::CliCompletion buildCompletion(const gen::CommandRegistry& registry) {
+    Utils::CliCompletion completion("gen", "Generador de archivos base, Makefiles y proyectos");
+
+    std::vector<std::string> projectTypes;
+    for (const auto& info : gen::project_generator::availableProjectTypes()) {
+        projectTypes.push_back(info.id);
+    }
+
+    for (const auto& cmd : registry.commands()) {
+        Utils::CommandDef def;
+        def.name = cmd.name;
+        def.description = cmd.description;
+        def.aliases = cmd.aliases;
+
+        if (cmd.name == "project") {
+            def.valueSuggestions = projectTypes;
+        } else if (cmd.name == "Makefile") {
+            def.valueSuggestions = {"cpp", "c", "java"};
+        } else if (cmd.name == "gitignore") {
+            def.valueSuggestions = {"cpp", "c", "java", "python", "web"};
+        } else if (cmd.category == "Archivos base") {
+            def.completeFiles = true;
+        }
+
+        completion.addCommand(std::move(def));
+    }
+
+    completion.addFlag("-f", "--force", "Sobrescribe archivos existentes");
+    completion.addFlag("-h", "--help", "Muestra la ayuda");
+    return completion;
+}
+
+} // namespace
 
 int main(int argc, char* argv[]) {
     gen::CommandRegistry registry;
     gen::commands::registerAll(registry);
+
+    const Utils::CliCompletion completion = buildCompletion(registry);
+    if (completion.handle(argc, argv)) {
+        return 0;
+    }
 
     if (argc < 2) {
         std::cerr << "Falta el comando. Usa '" << argv[0] << " help' para ver las opciones.\n";

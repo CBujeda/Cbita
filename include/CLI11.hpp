@@ -1,0 +1,6 @@
+#ifndef CBITA_CLI11_WRAPPER_HPP
+#define CBITA_CLI11_WRAPPER_HPP
+
+#include "CLI/CLI.hpp"
+
+#endif // CBITA_CLI11_WRAPPER_HPP

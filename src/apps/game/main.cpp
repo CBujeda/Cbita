@@ -1,5 +1,6 @@
 #include "games/marcianos/marcianos.hpp"
 #include "games/wordle/wordle.hpp"
+#include "utils/cliCompletion.hpp"
 
 #include <functional>
 #include <iostream>
@@ -51,6 +52,23 @@ void printList() {
 } // namespace
 
 int main(int argc, char* argv[]) {
+    Utils::CliCompletion completion("game", "Minijuegos interactivos para terminal");
+    completion.addCommand("marcianos", "Space Invaders clásico en la terminal (CbitUI)");
+    Utils::CommandDef wordleDef;
+    wordleDef.name = "wordle";
+    wordleDef.description = "Wordle diario en ASCII con colores";
+    wordleDef.subcommands = {
+        {"config", "Ver o cambiar idioma y opciones de Wordle", {}, {}, {}, false},
+        {"stats",  "Ver estadísticas y palabras usadas en Wordle", {}, {}, {}, false}
+    };
+    completion.addCommand(std::move(wordleDef));
+    completion.addCommand("list", "Muestra la lista de juegos disponibles");
+    completion.addCommand("help", "Muestra esta ayuda");
+    completion.addFlag("-h", "--help", "Muestra esta ayuda");
+    if (completion.handle(argc, argv)) {
+        return 0;
+    }
+
     if (argc < 2) {
         printHelp(argv[0]);
         return 0;

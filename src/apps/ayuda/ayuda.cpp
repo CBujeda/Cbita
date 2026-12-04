@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <vector>
 #include <string_view>
+#include "utils/cliCompletion.hpp"
 #include "utils/exeInfo.hpp"
 
 namespace fs = std::filesystem;
@@ -35,6 +36,16 @@ const std::vector<Comando> listaComandos = {
         "fresh .", 
         "Abrir el editor de código de la terminal", 
         {} // Sin argumentos
+    },
+    {
+        "cb",
+        "Configurador del entorno de Cbita (CbitUI)",
+        {
+            {"config", "Interfaz CbitUI para configurar PATH y autocompletado en ~/*rc"},
+            {"config --status", "Muestra los archivos RC detectados y estado de CLI11"},
+            {"config --apply", "Aplica PATH y autocompletado de forma segura sin TUI"},
+            {"config --remove", "Elimina el bloque gestionado por Cbita de los RC"}
+        }
     },
     {
         "ayuda", 
@@ -122,6 +133,13 @@ void mostrarTablaAyuda() {
 }
 
 int main(int argc, char* argv[]) {
+    Utils::CliCompletion completion("ayuda", "Lista de comandos y ejecutables de Cbita");
+    completion.addCommand("list", "Lista todos los ejecutables existentes en bin/");
+    completion.addFlag("-h", "--help", "Muestra la tabla de ayuda");
+    if (completion.handle(argc, argv)) {
+        return 0;
+    }
+
     std::string_view argumento = (argc > 1) ? argv[1] : "";
 
     if (argumento == "list") {

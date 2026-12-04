@@ -35,6 +35,12 @@ CXXFLAGS := $(STD) $(WARN) $(OPT)
 LDFLAGS  := -L$(LIB_DIR)
 LIBS     :=
 
+# Enlace automático con lib/libCLI11.a si está presente
+ifneq ($(wildcard $(LIB_DIR)/libCLI11.a),)
+    CPPFLAGS += -DCLI11_COMPILE
+    LIBS     += -lCLI11
+endif
+
 UTILS_LIB := $(BUILD_DIR)/libcbita_utils.a
 
 # --- Utilidades compartidas (src/utils/**) ------------------------------------
