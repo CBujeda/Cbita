@@ -1,0 +1,15 @@
+@tplb id=cpp/starter_app_hpp; lang=cpp; ext=.hpp; role=project_starter; desc=Cabecera inicial app.hpp para proyectos C++
+#ifndef {{INCLUDE_GUARD}}
+#define {{INCLUDE_GUARD}}
+
+#include <string>
+#include <string_view>
+
+namespace app {
+
+std::string greeting(std::string_view target);
+int run(int argc, char* argv[]);
+
+} // namespace app
+
+#endif // {{INCLUDE_GUARD}}

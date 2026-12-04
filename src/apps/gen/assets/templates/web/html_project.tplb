@@ -1,0 +1,26 @@
+@tplb id=web/html_project; lang=html; ext=.html; role=project_page; desc=Plantilla HTML5 enlazada con CSS y JS
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>{{TITLE}}</h1>
+    </header>
+
+    <main>
+        <p>Hello World</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 {{TITLE}}</p>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

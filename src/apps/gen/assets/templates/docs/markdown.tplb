@@ -1,0 +1,11 @@
+@tplb id=docs/markdown; lang=markdown; ext=.md; role=doc; desc=Documento Markdown base
+# {{TITLE}}
+
+## Descripción
+
+Describe aquí el propósito del documento.
+
+## Notas
+
+- Punto 1
+- Punto 2

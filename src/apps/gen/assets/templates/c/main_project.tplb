@@ -1,0 +1,6 @@
+@tplb id=c/main_project; lang=c; ext=.c; role=project_main; desc=Punto de entrada C para proyecto modular
+#include "{{HEADER_INCLUDE}}"
+
+int main(int argc, char *argv[]) {
+    return app_run(argc, argv);
+}

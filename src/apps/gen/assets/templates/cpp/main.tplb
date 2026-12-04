@@ -1,0 +1,15 @@
+@tplb id=cpp/main; lang=cpp; ext=.cpp; role=main; desc=Punto de entrada C++ con argc y argv
+#include <iostream>
+
+int main(int argc, char* argv[]) {
+    std::cout << "{{GREETING}}\n";
+
+    if (argc > 1) {
+        std::cout << "Argumentos recibidos (" << (argc - 1) << "):\n";
+        for (int i = 1; i < argc; ++i) {
+            std::cout << "  [" << i << "] " << argv[i] << '\n';
+        }
+    }
+
+    return 0;
+}

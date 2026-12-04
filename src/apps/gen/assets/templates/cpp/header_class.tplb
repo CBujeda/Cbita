@@ -1,0 +1,14 @@
+@tplb id=cpp/header_class; lang=cpp; ext=.hpp; role=class_header; desc=Cabecera C++ con include guards y clase
+#ifndef {{INCLUDE_GUARD}}
+#define {{INCLUDE_GUARD}}
+
+class {{CLASS_NAME}} {
+public:
+    {{CLASS_NAME}}();
+    ~{{CLASS_NAME}}();
+
+private:
+    // Atributos
+};
+
+#endif // {{INCLUDE_GUARD}}

@@ -1,0 +1,10 @@
+@tplb id=docs/docs_readme; lang=markdown; ext=.md; role=project_doc; desc=Índice de documentación en docs/README.md
+# Documentación de {{PROJECT_NAME}}
+
+## Arquitectura
+
+Documenta aquí el diseño, decisiones técnicas y diagramas del proyecto.
+
+## Referencias
+
+- Consultar el `README.md` de la raíz para instrucciones de compilación y pruebas.

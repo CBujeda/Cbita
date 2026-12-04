@@ -1,0 +1,11 @@
+@tplb id=docs/readme_python; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos Python
+# {{PROJECT_NAME}}
+
+Proyecto Python generado automáticamente con `gen`.
+
+## Ejecución y tests
+
+```bash
+python3 -m src.main
+python3 -m unittest discover -s tests
+```

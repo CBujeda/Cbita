@@ -1,0 +1,15 @@
+@tplb id=gitignore/python; lang=python; ext=.gitignore; role=gitignore; desc=Reglas .gitignore para Python
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# Editores e IDEs
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,15 @@
+@tplb id=c/header; lang=c; ext=.h; role=header; desc=Cabecera C con include guards y extern C
+#ifndef {{INCLUDE_GUARD}}
+#define {{INCLUDE_GUARD}}
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void {{FN_PREFIX}}_init(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* {{INCLUDE_GUARD}} */

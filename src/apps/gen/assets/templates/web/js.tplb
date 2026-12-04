@@ -1,0 +1,8 @@
+@tplb id=web/js; lang=js; ext=.js; role=script; desc=Script JavaScript base
+'use strict';
+
+function init() {
+    console.log('Aplicación inicializada.');
+}
+
+document.addEventListener('DOMContentLoaded', init);

@@ -1,0 +1,11 @@
+@tplb id=cpp/header_module; lang=cpp; ext=.hpp; role=module_header; desc=Cabecera C++ con include guards y namespace
+#ifndef {{INCLUDE_GUARD}}
+#define {{INCLUDE_GUARD}}
+
+namespace {{NAMESPACE}} {
+
+// Declaraciones del módulo {{STEM}}
+
+} // namespace {{NAMESPACE}}
+
+#endif // {{INCLUDE_GUARD}}

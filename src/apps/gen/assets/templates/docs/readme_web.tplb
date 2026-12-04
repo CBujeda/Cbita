@@ -1,0 +1,12 @@
+@tplb id=docs/readme_web; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos Web
+# {{PROJECT_NAME}}
+
+Proyecto Web (HTML / CSS / JS) generado automáticamente con `gen`.
+
+## Estructura
+
+- `index.html`: página principal
+- `css/styles.css`: hoja de estilos
+- `js/main.js`: lógica JavaScript
+- `assets/`: imágenes y recursos estáticos
+- `docs/`: documentación

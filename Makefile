@@ -58,14 +58,26 @@ EXAMPLE_SRCS := $(sort $(shell find $(EXAMPLES_DIR) -type f -name '*.cpp' 2>/dev
 EXAMPLE_BINS := $(patsubst $(EXAMPLES_DIR)/%.cpp,$(BUILD_DIR)/examples/%,$(EXAMPLE_SRCS))
 EXAMPLE_DEPS := $(addsuffix .d,$(EXAMPLE_BINS))
 
-# --- Targets principales ------------------------------------------------------
-.PHONY: all utils apps test examples clean rebuild list help
+# --- Assets de plantillas (.tplb) para gen ------------------------------------
+GEN_TPL_SRC_DIR := $(APPS_DIR)/gen/assets/templates
+GEN_TPL_DST_DIR := $(BIN_DIR)/assets/gen/templates
+GEN_TPL_SRCS    := $(sort $(shell find $(GEN_TPL_SRC_DIR) -type f -name '*.tplb' 2>/dev/null))
+GEN_TPL_DSTS    := $(patsubst $(GEN_TPL_SRC_DIR)/%.tplb,$(GEN_TPL_DST_DIR)/%.tplb,$(GEN_TPL_SRCS))
 
-all: $(APP_BINS)
+# --- Targets principales ------------------------------------------------------
+.PHONY: all utils apps gen-assets test examples clean rebuild list help
+
+all: $(APP_BINS) gen-assets
 
 utils: $(UTILS_LIB)
 
-apps: $(APP_BINS)
+apps: $(APP_BINS) gen-assets
+
+gen-assets: $(GEN_TPL_DSTS)
+
+$(GEN_TPL_DST_DIR)/%.tplb: $(GEN_TPL_SRC_DIR)/%.tplb
+	@mkdir -p $(dir $@)
+	cp $< $@
 
 # Compilación de utilidades
 $(OBJ_DIR)/utils/%.o: $(UTILS_DIR)/%.cpp
@@ -100,6 +112,9 @@ $(1): $(BIN_DIR)/$(1)
 endef
 
 $(foreach app,$(APPS),$(eval $(call APP_TEMPLATE,$(app))))
+
+# Garantiza que `make gen` sincronice siempre las plantillas .tplb en bin/assets/gen/templates
+gen: gen-assets
 
 # --- Compilación y ejecución de tests -----------------------------------------
 $(BUILD_DIR)/tests/%: $(TESTS_DIR)/%.cpp $(UTILS_LIB)

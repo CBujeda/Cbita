@@ -1,0 +1,16 @@
+@tplb id=python/main; lang=python; ext=.py; role=main; desc=Script Python ejecutable con main(argv)
+#!/usr/bin/env python3
+"""Módulo {{MODULE_NAME}}."""
+
+import sys
+
+
+def main(argv: list[str]) -> int:
+    print("Hola desde {{MODULE_NAME}}!")
+    if argv:
+        print("Argumentos:", argv)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

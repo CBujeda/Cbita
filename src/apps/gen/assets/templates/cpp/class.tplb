@@ -1,0 +1,6 @@
+@tplb id=cpp/class; lang=cpp; ext=.cpp; role=class_impl; desc=Implementación de clase C++
+#include "{{HEADER_INCLUDE}}"
+
+{{CLASS_NAME}}::{{CLASS_NAME}}() = default;
+
+{{CLASS_NAME}}::~{{CLASS_NAME}}() = default;

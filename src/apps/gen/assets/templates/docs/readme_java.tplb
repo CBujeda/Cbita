@@ -1,0 +1,14 @@
+@tplb id=docs/readme_java; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos Java
+# {{PROJECT_NAME}}
+
+Proyecto Java generado automáticamente con `gen`.
+
+## Compilación y uso
+
+```bash
+make            # Compilar clases en build/classes
+make run        # Ejecutar Main
+make test       # Compilar y ejecutar tests
+make jar        # Empaquetar ejecutable .jar
+make clean      # Limpiar build/
+```

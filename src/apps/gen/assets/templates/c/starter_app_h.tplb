@@ -1,0 +1,8 @@
+@tplb id=c/starter_app_h; lang=c; ext=.h; role=project_starter; desc=Cabecera inicial app.h para proyectos C
+#ifndef {{INCLUDE_GUARD}}
+#define {{INCLUDE_GUARD}}
+
+int app_add(int a, int b);
+int app_run(int argc, char *argv[]);
+
+#endif /* {{INCLUDE_GUARD}} */

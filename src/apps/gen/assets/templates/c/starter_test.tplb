@@ -1,0 +1,12 @@
+@tplb id=c/starter_test; lang=c; ext=.c; role=project_test; desc=Test unitario inicial para proyectos C
+#include "app.h"
+
+#include <assert.h>
+#include <stdio.h>
+
+int main(void) {
+    assert(app_add(2, 3) == 5);
+    assert(app_add(-1, 1) == 0);
+    printf("[OK] Todos los tests en C pasaron correctamente.\n");
+    return 0;
+}

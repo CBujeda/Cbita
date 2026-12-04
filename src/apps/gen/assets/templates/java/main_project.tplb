@@ -1,0 +1,11 @@
+@tplb id=java/main_project; lang=java; ext=.java; role=project_main; desc=Clase principal Java para proyecto modular
+/**
+ * Punto de entrada principal de la aplicación.
+ */
+public class {{CLASS_NAME}} {
+
+    public static void main(String[] args) {
+        String target = args.length > 0 ? args[0] : "";
+        System.out.println(App.greeting(target));
+    }
+}

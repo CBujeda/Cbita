@@ -1,0 +1,8 @@
+@tplb id=python/module; lang=python; ext=.py; role=module; desc=Módulo Python base
+#!/usr/bin/env python3
+"""Módulo {{MODULE_NAME}}."""
+
+
+def run() -> None:
+    """Función base del módulo."""
+    pass

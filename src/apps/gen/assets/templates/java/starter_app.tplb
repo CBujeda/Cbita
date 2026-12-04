@@ -1,0 +1,13 @@
+@tplb id=java/starter_app; lang=java; ext=.java; role=project_starter; desc=Clase inicial App.java para proyectos Java
+/**
+ * Lógica principal de la aplicación.
+ */
+public class App {
+
+    public static String greeting(String target) {
+        if (target == null || target.isEmpty()) {
+            return "Hola, mundo!";
+        }
+        return "Hola, " + target + "!";
+    }
+}

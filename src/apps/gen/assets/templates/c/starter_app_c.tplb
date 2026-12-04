@@ -1,0 +1,17 @@
+@tplb id=c/starter_app_c; lang=c; ext=.c; role=project_starter; desc=Implementación inicial app.c para proyectos C
+#include "app.h"
+
+#include <stdio.h>
+
+int app_add(int a, int b) {
+    return a + b;
+}
+
+int app_run(int argc, char *argv[]) {
+    if (argc > 1) {
+        printf("Hola, %s!\n", argv[1]);
+    } else {
+        printf("Hola, mundo!\n");
+    }
+    return 0;
+}

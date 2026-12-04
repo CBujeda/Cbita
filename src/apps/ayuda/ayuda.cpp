@@ -45,10 +45,17 @@ const std::vector<Comando> listaComandos = {
     },
     {
         "gen",
-        "Generador de plantillas y datos",
+        "Generador de plantillas, Makefiles y proyectos",
         {
-            {"html <archivo>", "Genera una plantilla HTML base en el directorio actual"},
-            {"pass", "Genera una contraseña segura aleatoria"}
+            {"html|css|js <archivo>", "Genera archivos web base (HTML5, CSS, JS)"},
+            {"cpp|hpp|c|h <archivo>", "Genera fuentes/cabeceras C/C++ (main incluye argc/argv)"},
+            {"class <Nombre>", "Genera par <Nombre>.hpp y <Nombre>.cpp"},
+            {"java|py|sh|md <archivo>", "Genera plantillas Java, Python, Bash o Markdown"},
+            {"Makefile [tipo] [nombre]", "Genera un Makefile listo para compilar y testear"},
+            {"project <tipo> [nombre]", "Genera estructura de proyecto (cpp, c, java, web, python)"},
+            {"templates", "Lista las plantillas .tplb cargadas desde bin/assets/gen/templates"},
+            {"pass [longitud]", "Genera una contraseña segura aleatoria"},
+            {"help", "Muestra la ayuda completa de gen"}
         }
     },
     {

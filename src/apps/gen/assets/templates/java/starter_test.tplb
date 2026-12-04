@@ -1,0 +1,16 @@
+@tplb id=java/starter_test; lang=java; ext=.java; role=project_test; desc=Test inicial AppTest.java para proyectos Java
+/**
+ * Pruebas unitarias básicas (ejecutar con java -ea AppTest).
+ */
+public class AppTest {
+
+    public static void main(String[] args) {
+        if (!"Hola, mundo!".equals(App.greeting(""))) {
+            throw new AssertionError("Fallo en test de saludo por defecto");
+        }
+        if (!"Hola, Java!".equals(App.greeting("Java"))) {
+            throw new AssertionError("Fallo en test de saludo personalizado");
+        }
+        System.out.println("[OK] Todos los tests de Java pasaron correctamente.");
+    }
+}

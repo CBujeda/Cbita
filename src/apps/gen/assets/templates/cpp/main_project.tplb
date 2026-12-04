@@ -1,0 +1,6 @@
+@tplb id=cpp/main_project; lang=cpp; ext=.cpp; role=project_main; desc=Punto de entrada C++ para proyecto modular
+#include "{{HEADER_INCLUDE}}"
+
+int main(int argc, char* argv[]) {
+    return app::run(argc, argv);
+}

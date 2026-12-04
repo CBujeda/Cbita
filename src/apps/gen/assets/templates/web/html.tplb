@@ -1,0 +1,24 @@
+@tplb id=web/html; lang=html; ext=.html; role=page; desc=Plantilla HTML5 base
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}}</title>
+</head>
+<body>
+
+    <header>
+        <h1>{{TITLE}}</h1>
+    </header>
+
+    <main>
+        <p>Hello World</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 {{TITLE}}</p>
+    </footer>
+
+</body>
+</html>

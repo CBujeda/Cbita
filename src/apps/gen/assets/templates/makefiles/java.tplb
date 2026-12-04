@@ -1,0 +1,62 @@
+@tplb id=makefiles/java; lang=java; ext=Makefile; role=build; desc=Makefile profesional para proyectos Java
+# ==============================================================================
+# {{PROJECT_NAME}} - Makefile para proyecto Java
+# Generado por gen
+# ==============================================================================
+
+PROJECT_NAME ?= {{PROJECT_NAME}}
+MAIN_CLASS   ?= Main
+
+JAVAC        ?= javac
+JAVA         ?= java
+JAR          ?= jar
+
+SRC_DIR      := src/main/java
+TEST_DIR     := src/test/java
+LIB_DIR      := lib
+BUILD_DIR    := build
+CLASSES_DIR  := $(BUILD_DIR)/classes
+TEST_CLS_DIR := $(BUILD_DIR)/test-classes
+JAR_FILE     := $(BUILD_DIR)/$(PROJECT_NAME).jar
+
+SRCS         := $(sort $(shell find $(SRC_DIR) -type f -name '*.java' 2>/dev/null))
+TEST_SRCS    := $(sort $(shell find $(TEST_DIR) -type f -name '*.java' 2>/dev/null))
+
+.PHONY: all run test jar clean rebuild help
+
+all:
+	@mkdir -p $(CLASSES_DIR)
+	$(JAVAC) -d $(CLASSES_DIR) $(SRCS)
+
+run: all
+	$(JAVA) -cp $(CLASSES_DIR) $(MAIN_CLASS) $(ARGS)
+
+test: all
+	@if [ -z "$(TEST_SRCS)" ]; then \
+		echo "No se encontraron tests en $(TEST_DIR)/"; \
+	else \
+		mkdir -p $(TEST_CLS_DIR); \
+		$(JAVAC) -cp $(CLASSES_DIR) -d $(TEST_CLS_DIR) $(TEST_SRCS); \
+		for f in $(TEST_SRCS); do \
+			cls=$$(basename "$$f" .java); \
+			echo "=== Ejecutando $$cls ==="; \
+			$(JAVA) -ea -cp $(CLASSES_DIR):$(TEST_CLS_DIR) $$cls || exit 1; \
+		done; \
+	fi
+
+jar: all
+	$(JAR) cfe $(JAR_FILE) $(MAIN_CLASS) -C $(CLASSES_DIR) .
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+rebuild: clean all
+
+help:
+	@echo "Uso: make [target] [ARGS='...']"
+	@echo "  all      Compila las fuentes Java en $(CLASSES_DIR)"
+	@echo "  run      Ejecuta $(MAIN_CLASS)"
+	@echo "  test     Compila y ejecuta los tests en $(TEST_DIR)"
+	@echo "  jar      Empaqueta el proyecto en $(JAR_FILE)"
+	@echo "  clean    Elimina $(BUILD_DIR)/"
+	@echo "  rebuild  Limpia y recompila todo"

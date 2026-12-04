@@ -1,0 +1,8 @@
+@tplb id=cpp/module; lang=cpp; ext=.cpp; role=module_impl; desc=Implementación de módulo/namespace C++
+#include "{{HEADER_INCLUDE}}"
+
+namespace {{NAMESPACE}} {
+
+// Implementación del módulo {{STEM}}
+
+} // namespace {{NAMESPACE}}

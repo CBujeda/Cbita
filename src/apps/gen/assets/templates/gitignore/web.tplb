@@ -1,0 +1,11 @@
+@tplb id=gitignore/web; lang=web; ext=.gitignore; role=gitignore; desc=Reglas .gitignore para proyectos Web
+# Dependencias y build
+node_modules/
+dist/
+build/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+*.log

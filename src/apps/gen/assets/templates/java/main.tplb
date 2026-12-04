@@ -1,0 +1,17 @@
+@tplb id=java/main; lang=java; ext=.java; role=main; desc=Clase principal Java con main(String[] args)
+/**
+ * Punto de entrada principal de la aplicación.
+ */
+public class {{CLASS_NAME}} {
+
+    public static void main(String[] args) {
+        System.out.println("Hola desde {{CLASS_NAME}}!");
+
+        if (args.length > 0) {
+            System.out.println("Argumentos recibidos (" + args.length + "):");
+            for (int i = 0; i < args.length; i++) {
+                System.out.println("  [" + i + "] " + args[i]);
+            }
+        }
+    }
+}

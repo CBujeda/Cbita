@@ -1,0 +1,100 @@
+@tplb id=makefiles/cpp; lang=cpp; ext=Makefile; role=build; desc=Makefile profesional para proyectos C++17
+# ==============================================================================
+# {{PROJECT_NAME}} - Makefile para proyecto C++
+# Generado por gen
+# ==============================================================================
+
+PROJECT_NAME ?= {{PROJECT_NAME}}
+
+CXX      ?= g++
+STD      := -std=c++17
+WARN     := -Wall -Wextra -Wpedantic
+OPT      := -O2
+
+ifeq ($(DEBUG),1)
+    OPT  := -g -O0 -DDEBUG
+endif
+
+# --- Directorios --------------------------------------------------------------
+SRC_DIR      := src
+INC_DIR      := include
+LIB_DIR      := lib
+TESTS_DIR    := tests
+BUILD_DIR    := build
+OBJ_DIR      := $(BUILD_DIR)/obj
+BIN_DIR      := $(BUILD_DIR)/bin
+TEST_BIN_DIR := $(BUILD_DIR)/tests
+
+# --- Flags --------------------------------------------------------------------
+CPPFLAGS := -I$(INC_DIR) -MMD -MP
+CXXFLAGS := $(STD) $(WARN) $(OPT)
+LDFLAGS  := -L$(LIB_DIR)
+LIBS     :=
+
+# --- Descubrimiento automático de fuentes -------------------------------------
+SRCS     := $(sort $(shell find $(SRC_DIR) -type f -name '*.cpp' 2>/dev/null))
+OBJS     := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS     := $(OBJS:.o=.d)
+LIB_OBJS := $(filter-out $(OBJ_DIR)/main.o,$(OBJS))
+TARGET   := $(BIN_DIR)/$(PROJECT_NAME)
+
+TEST_SRCS := $(sort $(shell find $(TESTS_DIR) -type f -name '*.cpp' 2>/dev/null))
+TEST_BINS := $(patsubst $(TESTS_DIR)/%.cpp,$(TEST_BIN_DIR)/%,$(TEST_SRCS))
+TEST_DEPS := $(addsuffix .d,$(TEST_BINS))
+
+.PHONY: all run debug test clean rebuild info help
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS) $(LIBS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+
+run: all
+	./$(TARGET) $(ARGS)
+
+debug:
+	$(MAKE) DEBUG=1 rebuild
+
+# --- Tests --------------------------------------------------------------------
+$(TEST_BIN_DIR)/%: $(TESTS_DIR)/%.cpp $(LIB_OBJS)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LIB_OBJS) -o $@ $(LDFLAGS) $(LIBS)
+
+test: $(TEST_BINS)
+	@if [ -z "$(TEST_BINS)" ]; then \
+		echo "No se encontraron tests en $(TESTS_DIR)/"; \
+	else \
+		for t in $(TEST_BINS); do \
+			echo "=== Ejecutando $$t ==="; \
+			./$$t || exit 1; \
+		done; \
+	fi
+
+# --- Utilidades ---------------------------------------------------------------
+clean:
+	rm -rf $(BUILD_DIR)
+
+rebuild: clean all
+
+info:
+	@echo "Proyecto:  $(PROJECT_NAME)"
+	@echo "Binario:   $(TARGET)"
+	@echo "Fuentes:   $(SRCS)"
+	@echo "Tests:     $(TEST_SRCS)"
+
+help:
+	@echo "Uso: make [target] [DEBUG=1] [ARGS='...']"
+	@echo "  all      Compila el proyecto en $(TARGET)"
+	@echo "  run      Compila y ejecuta $(TARGET)"
+	@echo "  debug    Compila con símbolos de depuración (DEBUG=1)"
+	@echo "  test     Compila y ejecuta todos los tests en $(TESTS_DIR)/"
+	@echo "  info     Muestra archivos detectados"
+	@echo "  clean    Elimina $(BUILD_DIR)/"
+	@echo "  rebuild  Limpia y recompila todo"
+
+-include $(DEPS) $(TEST_DEPS)

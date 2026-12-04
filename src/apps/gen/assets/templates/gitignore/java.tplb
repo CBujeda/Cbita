@@ -1,0 +1,13 @@
+@tplb id=gitignore/java; lang=java; ext=.gitignore; role=gitignore; desc=Reglas .gitignore para Java
+# Artefactos de compilación Java
+build/
+out/
+*.class
+*.jar
+*.war
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.iml
+.DS_Store

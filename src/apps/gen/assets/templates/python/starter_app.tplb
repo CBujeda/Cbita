@@ -1,0 +1,9 @@
+@tplb id=python/starter_app; lang=python; ext=.py; role=project_starter; desc=Módulo inicial app.py para proyectos Python
+"""Lógica principal del proyecto."""
+
+
+def greeting(target: str = "") -> str:
+    """Devuelve un saludo personalizado."""
+    if not target:
+        return "Hola, mundo!"
+    return f"Hola, {target}!"

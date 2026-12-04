@@ -1,0 +1,2 @@
+@tplb id=python/requirements; lang=python; ext=.txt; role=project_config; desc=Archivo requirements.txt inicial
+# Añade aquí las dependencias del proyecto

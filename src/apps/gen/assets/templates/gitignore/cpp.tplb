@@ -1,0 +1,19 @@
+@tplb id=gitignore/cpp; lang=cpp; ext=.gitignore; role=gitignore; desc=Reglas .gitignore para C y C++
+# Artefactos de compilación
+build/
+bin/
+*.o
+*.d
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

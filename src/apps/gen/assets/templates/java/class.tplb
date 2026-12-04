@@ -1,0 +1,17 @@
+@tplb id=java/class; lang=java; ext=.java; role=class; desc=Plantilla base de clase Java
+/**
+ * Clase {{CLASS_NAME}}.
+ */
+public class {{CLASS_NAME}} {
+
+    // Atributos
+
+    public {{CLASS_NAME}}() {
+        // Constructor por defecto
+    }
+
+    @Override
+    public String toString() {
+        return "{{CLASS_NAME}}{}";
+    }
+}

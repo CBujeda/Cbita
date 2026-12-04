@@ -1,0 +1,6 @@
+@tplb id=c/module; lang=c; ext=.c; role=module_impl; desc=Implementación de módulo C
+#include "{{HEADER_INCLUDE}}"
+
+void {{FN_PREFIX}}_init(void) {
+    /* Implementación del módulo {{STEM}} */
+}

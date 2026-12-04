@@ -1,0 +1,24 @@
+@tplb id=cpp/starter_test; lang=cpp; ext=.cpp; role=project_test; desc=Test unitario inicial para proyectos C++
+#include "app.hpp"
+
+#include <cassert>
+#include <iostream>
+
+namespace {
+
+void testDefaultGreeting() {
+    assert(app::greeting("") == "Hola, mundo!");
+}
+
+void testNamedGreeting() {
+    assert(app::greeting("Cbita") == "Hola, Cbita!");
+}
+
+} // namespace
+
+int main() {
+    testDefaultGreeting();
+    testNamedGreeting();
+    std::cout << "[OK] Todos los tests pasaron correctamente.\n";
+    return 0;
+}

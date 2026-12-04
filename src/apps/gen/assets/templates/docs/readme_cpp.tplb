@@ -1,0 +1,30 @@
+@tplb id=docs/readme_cpp; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos C++17
+# {{PROJECT_NAME}}
+
+Proyecto C++17 generado automáticamente con `gen`.
+
+## Estructura del proyecto
+
+```text
+.
+├── build/               # Artefactos de compilación (objetos, binarios, tests)
+├── docs/                # Documentación técnica
+├── include/             # Cabeceras públicas (.hpp)
+├── lib/                 # Librerías externas o estáticas
+├── scripts/             # Scripts auxiliares
+├── src/                 # Código fuente (.cpp)
+├── tests/               # Pruebas unitarias
+├── Makefile             # Sistema de compilación
+└── README.md
+```
+
+## Compilación y uso
+
+```bash
+make            # Compilar en modo release
+make run        # Compilar y ejecutar
+make debug      # Compilar con símbolos de depuración (DEBUG=1)
+make test       # Compilar y ejecutar los tests
+make clean      # Limpiar artefactos de compilación
+make help       # Ver todos los targets disponibles
+```

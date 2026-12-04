@@ -1,0 +1,16 @@
+@tplb id=python/main_project; lang=python; ext=.py; role=project_main; desc=Punto de entrada para proyectos Python
+#!/usr/bin/env python3
+"""Punto de entrada principal."""
+
+import sys
+from src.app import greeting
+
+
+def main(argv: list[str]) -> int:
+    target = argv[0] if argv else ""
+    print(greeting(target))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

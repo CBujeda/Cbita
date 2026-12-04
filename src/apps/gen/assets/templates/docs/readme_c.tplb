@@ -1,0 +1,14 @@
+@tplb id=docs/readme_c; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos C11
+# {{PROJECT_NAME}}
+
+Proyecto C11 generado automáticamente con `gen`.
+
+## Compilación y uso
+
+```bash
+make            # Compilar proyecto
+make run        # Compilar y ejecutar
+make debug      # Compilar en modo debug
+make test       # Compilar y ejecutar tests
+make clean      # Limpiar build/
+```

@@ -1,0 +1,17 @@
+@tplb id=python/starter_test; lang=python; ext=.py; role=project_test; desc=Test unitario inicial con unittest para Python
+"""Pruebas unitarias con unittest."""
+
+import unittest
+from src.app import greeting
+
+
+class TestApp(unittest.TestCase):
+    def test_default_greeting(self) -> None:
+        self.assertEqual(greeting(), "Hola, mundo!")
+
+    def test_named_greeting(self) -> None:
+        self.assertEqual(greeting("Python"), "Hola, Python!")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,11 @@
+@tplb id=scripts/bash; lang=bash; ext=.sh; role=script; desc=Script Bash seguro con set -euo pipefail
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Script: {{SCRIPT_NAME}}
+
+main() {
+    echo "Ejecutando {{SCRIPT_NAME}}..."
+}
+
+main "$@"
