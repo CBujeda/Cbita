@@ -50,6 +50,17 @@ const std::vector<Comando> listaComandos = {
             {"html <archivo>", "Genera una plantilla HTML base en el directorio actual"},
             {"pass", "Genera una contraseña segura aleatoria"}
         }
+    },
+    {
+        "game",
+        "Minijuegos interactivos para terminal",
+        {
+            {"marcianos", "Space Invaders clásico en la terminal (CbitUI)"},
+            {"wordle", "Wordle diario en ASCII y colores (1 partida/día)"},
+            {"wordle config", "Ver/cambiar idioma y opciones de Wordle"},
+            {"wordle stats", "Ver estadísticas y palabras usadas en Wordle"},
+            {"list", "Lista los minijuegos disponibles"}
+        }
     }
 };
 

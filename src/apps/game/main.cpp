@@ -1,0 +1,87 @@
+#include "games/marcianos/marcianos.hpp"
+#include "games/wordle/wordle.hpp"
+
+#include <functional>
+#include <iostream>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
+
+namespace {
+
+using GameFunc = std::function<int(const std::vector<std::string_view>&)>;
+
+struct GameEntry {
+    std::string_view name;
+    std::string_view description;
+    GameFunc run;
+};
+
+const std::vector<GameEntry> kGames = {
+    {
+        "marcianos",
+        "Space Invaders clásico en la terminal (CbitUI)",
+        [](const std::vector<std::string_view>&) { return cbita::games::runMarcianos(); }
+    },
+    {
+        "wordle",
+        "Wordle diario en ASCII con colores y configuración de idioma",
+        cbita::games::runWordle
+    }
+};
+
+void printHelp(std::string_view programName) {
+    std::cout << "Uso: " << programName << " <juego | comando> [opciones]\n\n"
+              << "Juegos disponibles:\n";
+    for (const auto& game : kGames) {
+        std::cout << "  " << game.name << "  - " << game.description << '\n';
+    }
+    std::cout << "\nComandos:\n"
+              << "  list       - Muestra la lista de juegos disponibles\n"
+              << "  help       - Muestra esta ayuda\n";
+}
+
+void printList() {
+    std::cout << "Juegos disponibles:\n";
+    for (const auto& game : kGames) {
+        std::cout << "  - " << game.name << ": " << game.description << '\n';
+    }
+}
+
+} // namespace
+
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        printHelp(argv[0]);
+        return 0;
+    }
+
+    const std::string_view command = argv[1];
+
+    if (command == "help" || command == "-h" || command == "--help") {
+        printHelp(argv[0]);
+        return 0;
+    }
+
+    if (command == "list") {
+        printList();
+        return 0;
+    }
+
+    std::unordered_map<std::string_view, GameFunc> registry;
+    for (const auto& game : kGames) {
+        registry.emplace(game.name, game.run);
+    }
+
+    const auto it = registry.find(command);
+    if (it != registry.end()) {
+        std::vector<std::string_view> gameArgs;
+        for (int i = 2; i < argc; ++i) {
+            gameArgs.emplace_back(argv[i]);
+        }
+        return it->second(gameArgs);
+    }
+
+    std::cerr << "Juego desconocido: '" << command << "'. Usa 'game list' para ver los disponibles.\n";
+    return 1;
+}

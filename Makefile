@@ -90,6 +90,10 @@ $(OBJ_DIR)/apps/$(1)/%.o: $(APPS_DIR)/$(1)/%.cpp
 $(BIN_DIR)/$(1): $$($(1)_OBJS) $(UTILS_LIB)
 	@mkdir -p $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) $$($(1)_OBJS) $(UTILS_LIB) -o $$@ $(LDFLAGS) $(LIBS)
+	@if [ "$(1)" = "game" ] && [ -d "$(APPS_DIR)/game/games/wordle/lang" ]; then \
+		mkdir -p $(BIN_DIR)/assets/wordle/lang; \
+		cp -u $(APPS_DIR)/game/games/wordle/lang/*.txt $(BIN_DIR)/assets/wordle/lang/ 2>/dev/null || true; \
+	fi
 
 .PHONY: $(1)
 $(1): $(BIN_DIR)/$(1)
