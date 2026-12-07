@@ -33,11 +33,6 @@ struct Comando {
 // Base de datos de comandos.
 const std::vector<Comando> listaComandos = {
     {
-        "fresh .", 
-        "Abrir el editor de código de la terminal", 
-        {} // Sin argumentos
-    },
-    {
         "cb",
         "Configurador del entorno de Cbita (CbitUI)",
         {
