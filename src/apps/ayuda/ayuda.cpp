@@ -74,9 +74,11 @@ const std::vector<Comando> listaComandos = {
         "Minijuegos interactivos para terminal",
         {
             {"marcianos", "Space Invaders clásico en la terminal (CbitUI)"},
+            {"pong [1p|2p]", "Pong clásico (1P vs CPU o 2P local) en la terminal (CbitUI)"},
             {"wordle", "Wordle diario en ASCII y colores (1 partida/día)"},
             {"wordle config", "Ver/cambiar idioma y opciones de Wordle"},
-            {"wordle stats", "Ver estadísticas y palabras usadas en Wordle"},
+            {"wordle stats", "Ver estadísticas, rachas y distribución de Wordle"},
+            {"wordle history", "Ver historial de partidas guardadas en Wordle"},
             {"list", "Lista los minijuegos disponibles"}
         }
     }

@@ -1,4 +1,5 @@
 #include "games/marcianos/marcianos.hpp"
+#include "games/pong/pong.hpp"
 #include "games/wordle/wordle.hpp"
 #include "utils/cliCompletion.hpp"
 
@@ -28,6 +29,11 @@ const std::vector<GameEntry> kGames = {
         "wordle",
         "Wordle diario en ASCII con colores y configuración de idioma",
         cbita::games::runWordle
+    },
+    {
+        "pong",
+        "Pong clásico (1P vs CPU o 2P local) en la terminal (CbitUI)",
+        cbita::games::runPong
     }
 };
 
@@ -58,10 +64,19 @@ int main(int argc, char* argv[]) {
     wordleDef.name = "wordle";
     wordleDef.description = "Wordle diario en ASCII con colores";
     wordleDef.subcommands = {
-        {"config", "Ver o cambiar idioma y opciones de Wordle", {}, {}, {}, false},
-        {"stats",  "Ver estadísticas y palabras usadas en Wordle", {}, {}, {}, false}
+        {"config",  "Ver o cambiar idioma y opciones de Wordle", {}, {}, {}, false},
+        {"stats",   "Ver estadísticas, rachas y distribución de Wordle", {}, {}, {}, false},
+        {"history", "Ver historial completo de partidas de Wordle", {}, {}, {}, false}
     };
     completion.addCommand(std::move(wordleDef));
+    Utils::CommandDef pongDef;
+    pongDef.name = "pong";
+    pongDef.description = "Pong clásico (1P vs CPU o 2P local) en la terminal";
+    pongDef.subcommands = {
+        {"1p", "Inicia directamente 1 Jugador vs CPU", {}, {}, {}, false},
+        {"2p", "Inicia directamente 2 Jugadores local", {}, {}, {}, false}
+    };
+    completion.addCommand(std::move(pongDef));
     completion.addCommand("list", "Muestra la lista de juegos disponibles");
     completion.addCommand("help", "Muestra esta ayuda");
     completion.addFlag("-h", "--help", "Muestra esta ayuda");

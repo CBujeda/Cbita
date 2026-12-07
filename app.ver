@@ -1,5 +1,5 @@
 +++
-version = "0.0.1 : 02"
+version = "0.0.1 : 03"
 date = "2026-12-07"
 is_release = false
 stage = "pre beta"
@@ -11,9 +11,14 @@ repo = "https://github.com/CBujeda/Cbita"
 - cb          v0.0.1
 - ayuda       v0.1.0
 - gen         v1.2.0
-- game        v0.1.1
+- game        v0.1.2
 
 # History
+
+## - 2026-12-07 (beta : 0.0.1 : 03)
+* game: Añadido el minijuego Pong (`game pong [1p|2p]`) en CbitUI con modo 1P vs CPU (3 dificultades) y 2P local, registrado en `ayuda` y autocompletado.
+* game (wordle): Modularización completa en `wordle_types`, `wordle_text`, `wordle_evaluator`, `wordle_storage`, `wordle_game`, `wordle_ui` y `wordle_cli`.
+* game (wordle): Corregido el almacenamiento de historial y estadísticas con `history_<lang>.tsv` (append-only), `stats_<lang>.cfg` (distribución 1..6 y recuperación automática), `daily_state_<lang>.cfg` por idioma, migración automática del formato anterior y nuevo subcomando `game wordle history` (y vista en TUI con `Ctrl+H`).
 
 ## - 2026-12-07 (beta : 0.0.1 : 02)
 * gen: Modularización completa y motor dirigido por archivos `.tplb` (plantillas) y `.tplbg` (generadores).
