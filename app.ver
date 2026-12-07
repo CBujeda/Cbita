@@ -19,6 +19,7 @@ repo = "https://github.com/CBujeda/Cbita"
 * gen: Modularización completa y motor dirigido por archivos `.tplb` (plantillas) y `.tplbg` (generadores).
 * gen: Parser manual (Descenso Recursivo + Pratt) con soporte para secciones declarativas, `[run]` (`if/else`, `for`, operadores) y composición `use`.
 * gen: Generación dinámica de archivos base, `Makefile` y proyectos (`cpp`, `c`, `java`, `web`, `python`) con autocompletado automático.
+code: -> https://github.com/CBujeda/Cbita/tree/28002ae229575acbfcf81f9cc710b388fb30af12
 
 ## - 2026-12-07 (beta : 0.0.1 : 01)
 * Se ha añadido los comandos gen, game, cb y ayuda
