@@ -1,0 +1,4 @@
+@tplbg id=scripts/bash; kind=file; cmd=sh; aliases=bash; ext=.sh; default_ext=.sh; desc=Genera script Bash (.sh) con set -euo pipefail
+
+[run]
+file(TARGET, "scripts/bash", SCRIPT_NAME = FILENAME);

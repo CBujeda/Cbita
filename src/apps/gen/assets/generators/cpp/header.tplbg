@@ -1,0 +1,8 @@
+@tplbg id=cpp/header; kind=file; cmd=hpp; aliases=hh; ext=.hpp,.hh,.hxx; default_ext=.hpp; desc=Genera cabecera C++ (.hpp) con include guards
+
+[run]
+if (IS_CLASS) {
+    file(TARGET, "cpp/header_class", INCLUDE_GUARD = INCLUDE_GUARD, CLASS_NAME = CLASS_NAME);
+} else {
+    file(TARGET, "cpp/header_module", INCLUDE_GUARD = INCLUDE_GUARD, NAMESPACE = NAMESPACE, STEM = STEM);
+}

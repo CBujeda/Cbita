@@ -1,0 +1,8 @@
+@tplbg id=c/file; kind=file; cmd=c; ext=.c; default_ext=.c; desc=Genera archivo fuente C (.c) con main o plantilla de módulo
+
+[run]
+if (STEM_LOWER == "main") {
+    file(TARGET, "c/main", GREETING = "Hola desde C!");
+} else {
+    file(TARGET, "c/module", HEADER_INCLUDE = STEM + ".h", FN_PREFIX = FN_PREFIX, STEM = STEM);
+}

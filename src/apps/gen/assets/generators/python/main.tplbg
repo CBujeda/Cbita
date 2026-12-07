@@ -1,0 +1,22 @@
+@tplbg id=python/main; kind=project; lang=python; variant=main; aliases=py; desc=Proyecto Python (src, tests, docs, requirements.txt)
+
+[dirs]
+docs
+src
+tests
+
+[use]
+build/gitignore  LANG=python
+
+[files]
+src/__init__.py    <- @empty
+src/main.py        <- python/main_project
+src/app.py         <- python/starter_app
+tests/test_app.py  <- python/starter_test
+requirements.txt   <- python/requirements
+docs/README.md     <- docs/docs_readme    PROJECT_NAME={{PROJECT_NAME}}
+README.md          <- docs/readme_python  PROJECT_NAME={{PROJECT_NAME}}
+
+[next_steps]
+python3 -m src.main
+python3 -m unittest discover -s tests

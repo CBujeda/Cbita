@@ -1,5 +1,5 @@
 +++
-version = "0.0.1 : 01"
+version = "0.0.1 : 02"
 date = "2026-12-07"
 is_release = false
 stage = "pre beta"
@@ -10,10 +10,15 @@ repo = "https://github.com/CBujeda/Cbita"
 # Commands
 - cb          v0.0.1
 - ayuda       v0.1.0
-- gen         v1.0.1
+- gen         v1.2.0
 - game        v0.1.1
 
 # History
+
+## - 2026-12-07 (beta : 0.0.1 : 02)
+* gen: Modularización completa y motor dirigido por archivos `.tplb` (plantillas) y `.tplbg` (generadores).
+* gen: Parser manual (Descenso Recursivo + Pratt) con soporte para secciones declarativas, `[run]` (`if/else`, `for`, operadores) y composición `use`.
+* gen: Generación dinámica de archivos base, `Makefile` y proyectos (`cpp`, `c`, `java`, `web`, `python`) con autocompletado automático.
 
 ## - 2026-12-07 (beta : 0.0.1 : 01)
 * Se ha añadido los comandos gen, game, cb y ayuda

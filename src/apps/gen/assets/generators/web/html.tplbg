@@ -1,0 +1,8 @@
+@tplbg id=web/html; kind=file; cmd=html; ext=.html,.htm; default_ext=.html; desc=Genera una plantilla HTML5 base
+
+[run]
+string pageTitle = STEM;
+if (STEM_LOWER == "index") {
+    pageTitle = "Mi Página Web";
+}
+file(TARGET, "web/html", TITLE = pageTitle);

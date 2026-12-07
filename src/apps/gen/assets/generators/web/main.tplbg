@@ -1,0 +1,18 @@
+@tplbg id=web/main; kind=project; lang=web; variant=main; desc=Proyecto Web estático (index.html, css, js, assets, docs)
+
+[dirs]
+assets
+css
+docs
+js
+
+[use]
+build/gitignore  LANG=web
+
+[files]
+index.html     <- web/html_project  TITLE={{PROJECT_NAME}}
+css/styles.css <- web/css
+js/main.js     <- web/js
+docs/README.md <- docs/docs_readme  PROJECT_NAME={{PROJECT_NAME}}
+README.md      <- docs/readme_web   PROJECT_NAME={{PROJECT_NAME}}
+assets/.gitkeep <- @empty

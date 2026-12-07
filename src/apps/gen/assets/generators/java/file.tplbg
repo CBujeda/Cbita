@@ -1,0 +1,8 @@
+@tplbg id=java/file; kind=file; cmd=java; ext=.java; default_ext=.java; desc=Genera clase Java (Main incluye main(String[] args), otras plantilla)
+
+[run]
+if (STEM_LOWER == "main") {
+    file(TARGET, "java/main", CLASS_NAME = CLASS_NAME);
+} else {
+    file(TARGET, "java/class", CLASS_NAME = CLASS_NAME);
+}

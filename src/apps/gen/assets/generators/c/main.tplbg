@@ -1,0 +1,28 @@
+@tplbg id=c/main; kind=project; lang=c; variant=main; desc=Proyecto C11 (src, include, tests, lib, docs, scripts, build, Makefile)
+
+[dirs]
+build
+docs
+include
+lib
+scripts
+src
+tests
+
+[use]
+build/makefile   LANG=c  PROJECT_NAME={{PROJECT_NAME}}
+build/gitignore  LANG=c
+
+[files]
+src/main.c        <- c/main_project     HEADER_INCLUDE=app.h
+include/app.h     <- c/starter_app_h    INCLUDE_GUARD=APP_H
+src/app.c         <- c/starter_app_c
+tests/test_main.c <- c/starter_test
+docs/README.md    <- docs/docs_readme   PROJECT_NAME={{PROJECT_NAME}}
+README.md         <- docs/readme_c      PROJECT_NAME={{PROJECT_NAME}}
+lib/.gitkeep      <- @empty
+scripts/.gitkeep  <- @empty
+
+[next_steps]
+make && make run
+make test

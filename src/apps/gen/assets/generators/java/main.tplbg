@@ -1,0 +1,24 @@
+@tplbg id=java/main; kind=project; lang=java; variant=main; desc=Proyecto Java (src/main/java, src/test/java, lib, docs, build, Makefile)
+
+[dirs]
+build
+docs
+lib
+src/main/java
+src/test/java
+
+[use]
+build/makefile   LANG=java  PROJECT_NAME={{PROJECT_NAME}}
+build/gitignore  LANG=java
+
+[files]
+src/main/java/Main.java    <- java/main_project  CLASS_NAME=Main
+src/main/java/App.java     <- java/starter_app
+src/test/java/AppTest.java <- java/starter_test
+docs/README.md             <- docs/docs_readme   PROJECT_NAME={{PROJECT_NAME}}
+README.md                  <- docs/readme_java   PROJECT_NAME={{PROJECT_NAME}}
+lib/.gitkeep               <- @empty
+
+[next_steps]
+make && make run
+make test

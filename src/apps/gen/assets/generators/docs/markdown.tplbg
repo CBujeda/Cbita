@@ -1,0 +1,4 @@
+@tplbg id=docs/markdown; kind=file; cmd=md; aliases=markdown; ext=.md; default_ext=.md; desc=Genera documento Markdown (.md)
+
+[run]
+file(TARGET, "docs/markdown", TITLE = STEM);

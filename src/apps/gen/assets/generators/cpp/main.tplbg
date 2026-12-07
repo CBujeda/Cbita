@@ -1,0 +1,28 @@
+@tplbg id=cpp/main; kind=project; lang=cpp; variant=main; aliases=c++; desc=Proyecto C++17 (src, include, tests, lib, docs, scripts, build, Makefile)
+
+[dirs]
+build
+docs
+include
+lib
+scripts
+src
+tests
+
+[use]
+build/makefile   LANG=cpp  PROJECT_NAME={{PROJECT_NAME}}
+build/gitignore  LANG=cpp
+
+[files]
+src/main.cpp        <- cpp/main_project     HEADER_INCLUDE=app.hpp
+include/app.hpp     <- cpp/starter_app_hpp  INCLUDE_GUARD=APP_HPP
+src/app.cpp         <- cpp/starter_app_cpp
+tests/test_main.cpp <- cpp/starter_test
+docs/README.md      <- docs/docs_readme     PROJECT_NAME={{PROJECT_NAME}}
+README.md           <- docs/readme_cpp      PROJECT_NAME={{PROJECT_NAME}}
+lib/.gitkeep        <- @empty
+scripts/.gitkeep    <- @empty
+
+[next_steps]
+make && make run
+make test

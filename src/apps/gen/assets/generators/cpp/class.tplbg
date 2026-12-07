@@ -1,0 +1,5 @@
+@tplbg id=cpp/class; kind=file; cmd=class; aliases=clase; desc=Genera par de archivos C++ (<Nombre>.hpp y <Nombre>.cpp)
+
+[run]
+use("cpp/header", TARGET = BASE_PATH + ".hpp");
+use("cpp/file",   TARGET = BASE_PATH + ".cpp");

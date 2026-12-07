@@ -1,0 +1,4 @@
+@tplbg id=c/header; kind=file; cmd=h; ext=.h; default_ext=.h; desc=Genera cabecera C (.h) con include guards y extern "C"
+
+[run]
+file(TARGET, "c/header", INCLUDE_GUARD = INCLUDE_GUARD, FN_PREFIX = FN_PREFIX);

@@ -1,24 +1,39 @@
 #include <filesystem>
 #include <iostream>
+#include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 #include "commands/gen_commands.hpp"
 #include "core/color.hpp"
 #include "core/command.hpp"
 #include "core/fs_helper.hpp"
-#include "generators/files/file_generator.hpp"
-#include "generators/projects/project_generator.hpp"
+#include "generator_engine/loader/generator_loader.hpp"
+#include "generator_engine/runner.hpp"
 #include "utils/cliCompletion.hpp"
 
 namespace {
 
 Utils::CliCompletion buildCompletion(const gen::CommandRegistry& registry) {
-    Utils::CliCompletion completion("gen", "Generador de archivos base, Makefiles y proyectos");
+    Utils::CliCompletion completion("gen", "Motor de plantillas .tplb y generadores .tplbg");
 
-    std::vector<std::string> projectTypes;
-    for (const auto& info : gen::project_generator::availableProjectTypes()) {
-        projectTypes.push_back(info.id);
+    // Recopilamos tipos y variantes de proyecto dinámicamente desde los .tplbg
+    std::vector<std::string> projectSpecs;
+    for (const auto& proj : gen::engine::listProjectGenerators()) {
+        if (proj.meta.variant == "main" && !proj.meta.lang.empty()) {
+            projectSpecs.push_back(proj.meta.lang);
+        } else {
+            projectSpecs.push_back(proj.meta.id);
+        }
+    }
+
+    // Recopilamos sugerencias declaradas en los generadores `kind=file`
+    std::unordered_map<std::string, std::vector<std::string>> fileSuggestions;
+    for (const auto& entry : gen::engine::listFileGenerators()) {
+        if (!entry.meta.cmd.empty() && !entry.meta.suggestions.empty()) {
+            fileSuggestions[entry.meta.cmd] = entry.meta.suggestions;
+        }
     }
 
     for (const auto& cmd : registry.commands()) {
@@ -28,13 +43,14 @@ Utils::CliCompletion buildCompletion(const gen::CommandRegistry& registry) {
         def.aliases = cmd.aliases;
 
         if (cmd.name == "project") {
-            def.valueSuggestions = projectTypes;
-        } else if (cmd.name == "Makefile") {
-            def.valueSuggestions = {"cpp", "c", "java"};
-        } else if (cmd.name == "gitignore") {
-            def.valueSuggestions = {"cpp", "c", "java", "python", "web"};
-        } else if (cmd.category == "Archivos base") {
-            def.completeFiles = true;
+            def.valueSuggestions = projectSpecs;
+        } else {
+            auto sugIt = fileSuggestions.find(cmd.name);
+            if (sugIt != fileSuggestions.end()) {
+                def.valueSuggestions = sugIt->second;
+            } else if (cmd.category == "Archivos base") {
+                def.completeFiles = true;
+            }
         }
 
         completion.addCommand(std::move(def));
@@ -73,7 +89,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Atajo directo: `gen main.cpp`, `gen Persona.hpp`, `gen Main.java`, etc.
-    if (gen::file_generator::canGenerateByFilename(requested)) {
+    if (gen::engine::findFileGeneratorByFilename(requested).has_value()) {
         std::vector<std::string_view> allFiles;
         allFiles.push_back(requested);
         allFiles.insert(allFiles.end(), remainingArgs.begin(), remainingArgs.end());
@@ -82,7 +98,7 @@ int main(int argc, char* argv[]) {
         gen::WriteOptions opts{parsed.force, false};
         bool allOk = true;
         for (std::string_view target : parsed.positional) {
-            allOk &= gen::file_generator::generateByFilename(std::filesystem::path(target), opts);
+            allOk &= gen::engine::runFileGeneratorByFilename(std::filesystem::path(target), opts);
         }
         return allOk ? 0 : 1;
     }

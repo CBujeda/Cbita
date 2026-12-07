@@ -64,11 +64,16 @@ EXAMPLE_SRCS := $(sort $(shell find $(EXAMPLES_DIR) -type f -name '*.cpp' 2>/dev
 EXAMPLE_BINS := $(patsubst $(EXAMPLES_DIR)/%.cpp,$(BUILD_DIR)/examples/%,$(EXAMPLE_SRCS))
 EXAMPLE_DEPS := $(addsuffix .d,$(EXAMPLE_BINS))
 
-# --- Assets de plantillas (.tplb) para gen ------------------------------------
+# --- Assets de plantillas (.tplb) y generadores (.tplbg) para gen -------------
 GEN_TPL_SRC_DIR := $(APPS_DIR)/gen/assets/templates
 GEN_TPL_DST_DIR := $(BIN_DIR)/assets/gen/templates
 GEN_TPL_SRCS    := $(sort $(shell find $(GEN_TPL_SRC_DIR) -type f -name '*.tplb' 2>/dev/null))
 GEN_TPL_DSTS    := $(patsubst $(GEN_TPL_SRC_DIR)/%.tplb,$(GEN_TPL_DST_DIR)/%.tplb,$(GEN_TPL_SRCS))
+
+GEN_GEN_SRC_DIR := $(APPS_DIR)/gen/assets/generators
+GEN_GEN_DST_DIR := $(BIN_DIR)/assets/gen/generators
+GEN_GEN_SRCS    := $(sort $(shell find $(GEN_GEN_SRC_DIR) -type f -name '*.tplbg' 2>/dev/null))
+GEN_GEN_DSTS    := $(patsubst $(GEN_GEN_SRC_DIR)/%.tplbg,$(GEN_GEN_DST_DIR)/%.tplbg,$(GEN_GEN_SRCS))
 
 # --- Targets principales ------------------------------------------------------
 .PHONY: all utils apps gen-assets test examples clean rebuild list help
@@ -79,9 +84,13 @@ utils: $(UTILS_LIB)
 
 apps: $(APP_BINS) gen-assets
 
-gen-assets: $(GEN_TPL_DSTS)
+gen-assets: $(GEN_TPL_DSTS) $(GEN_GEN_DSTS)
 
 $(GEN_TPL_DST_DIR)/%.tplb: $(GEN_TPL_SRC_DIR)/%.tplb
+	@mkdir -p $(dir $@)
+	cp $< $@
+
+$(GEN_GEN_DST_DIR)/%.tplbg: $(GEN_GEN_SRC_DIR)/%.tplbg
 	@mkdir -p $(dir $@)
 	cp $< $@
 
@@ -123,6 +132,12 @@ $(foreach app,$(APPS),$(eval $(call APP_TEMPLATE,$(app))))
 gen: gen-assets
 
 # --- Compilación y ejecución de tests -----------------------------------------
+GEN_ENGINE_OBJS := $(filter-out $(OBJ_DIR)/apps/gen/main.o,$(gen_OBJS))
+
+$(BUILD_DIR)/tests/test_gen_engine: $(TESTS_DIR)/test_gen_engine.cpp $(GEN_ENGINE_OBJS) $(UTILS_LIB)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) -I$(APPS_DIR)/gen $(CXXFLAGS) $< $(GEN_ENGINE_OBJS) $(UTILS_LIB) -o $@ $(LDFLAGS) $(LIBS)
+
 $(BUILD_DIR)/tests/%: $(TESTS_DIR)/%.cpp $(UTILS_LIB)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(UTILS_LIB) -o $@ $(LDFLAGS) $(LIBS)

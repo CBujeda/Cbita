@@ -1,0 +1,4 @@
+@tplbg id=web/js; kind=file; cmd=js; ext=.js; default_ext=.js; desc=Genera un script JavaScript base
+
+[run]
+file(TARGET, "web/js");

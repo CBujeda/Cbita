@@ -4,92 +4,103 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <vector>
 
 #include "core/color.hpp"
 #include "core/fs_helper.hpp"
-#include "core/string_utils.hpp"
-#include "generators/files/file_generator.hpp"
-#include "generators/projects/project_generator.hpp"
+#include "generator_engine/loader/generator_loader.hpp"
+#include "generator_engine/runner.hpp"
 #include "template_engine/template_loader.hpp"
 
 namespace gen::commands {
 
-namespace {
-
-bool isMakefileLang(std::string_view token) {
-    std::string lower = str::toLower(token);
-    return lower == "cpp" || lower == "c++" || lower == "c" || lower == "java";
-}
-
-} // namespace
-
 void registerProjectCommands(CommandRegistry& registry) {
     registry.registerCommand({
-        "Makefile", {"makefile"}, "Makefile [cpp|c|java] [nombre]",
-        "Genera un Makefile listo para compilar, depurar y ejecutar tests",
-        "Proyectos y Build",
-        [](const ParsedArgs& args) {
-            std::string lang = "cpp";
-            std::string name;
-
-            if (args.positional.size() == 1) {
-                if (isMakefileLang(args.positional[0])) {
-                    lang = std::string(args.positional[0]);
-                } else {
-                    name = std::string(args.positional[0]);
-                }
-            } else if (args.positional.size() >= 2) {
-                lang = std::string(args.positional[0]);
-                name = std::string(args.positional[1]);
-            }
-
-            WriteOptions opts{args.force, false};
-            return file_generator::generateMakefile(".", lang, name, opts) ? 0 : 1;
-        }
-    });
-
-    registry.registerCommand({
-        "gitignore", {}, "gitignore [cpp|c|java|python|web]",
-        "Genera archivo .gitignore adaptado al lenguaje",
-        "Proyectos y Build",
-        [](const ParsedArgs& args) {
-            std::string lang = args.positional.empty() ? "cpp" : std::string(args.positional[0]);
-            WriteOptions opts{args.force, false};
-            return file_generator::generateGitignore(".", lang, opts) ? 0 : 1;
-        }
-    });
-
-    registry.registerCommand({
-        "project", {"proyect", "proyecto"}, "project <tipo> [nombre]",
-        "Genera la estructura completa de un proyecto (alias: proyect, proyecto)",
+        "project", {"proyect", "proyecto"}, "project <tipo[/variante]> [nombre]",
+        "Genera un proyecto completo usando archivos .tplbg (alias: proyect, proyecto)",
         "Proyectos y Build",
         [](const ParsedArgs& args) {
             if (args.positional.empty()) {
                 std::cerr << color::RED << "Error: " << color::RESET
                           << "Debes indicar el tipo de proyecto.\n"
-                          << "Uso: gen project <tipo> [nombre]\n"
-                          << "Tipos disponibles:\n";
-                for (const auto& p : project_generator::availableProjectTypes()) {
-                    std::cerr << "  - " << p.id << ": " << p.description << '\n';
+                          << "Uso: gen project <tipo[/variante]> [nombre] [args...]\n"
+                          << "Proyectos disponibles:\n";
+                for (const auto& p : engine::listProjectGenerators()) {
+                    std::string display = (p.meta.variant == "main") ? p.meta.lang : p.meta.id;
+                    std::cerr << "  - " << display << " (" << p.meta.id << "): "
+                              << p.meta.description << '\n';
                 }
                 return 1;
             }
 
-            std::string_view type = args.positional[0];
+            const std::string_view spec = args.positional[0];
+            auto entry = engine::findProjectGenerator(spec);
+            if (!entry) {
+                std::cerr << color::RED << "Error: " << color::RESET
+                          << "No se encontró ningún generador de proyecto para '" << spec << "'.\n"
+                          << "Usa 'gen generators' para ver todos los .tplbg disponibles.\n";
+                return 1;
+            }
+
             std::filesystem::path rootDir = ".";
             std::string_view explicitName;
+            std::vector<std::string> extraArgs;
+
             if (args.positional.size() >= 2) {
                 explicitName = args.positional[1];
                 rootDir = std::filesystem::path(explicitName);
             }
+            for (std::size_t i = 2; i < args.positional.size(); ++i) {
+                extraArgs.emplace_back(args.positional[i]);
+            }
 
             WriteOptions opts{args.force, false};
-            return project_generator::generateProject(type, rootDir, explicitName, opts) ? 0 : 1;
+            return engine::runProjectGenerator(*entry, rootDir, explicitName, extraArgs, opts) ? 0 : 1;
         }
     });
 
     registry.registerCommand({
-        "templates", {"list"}, "templates",
+        "generators", {"list"}, "generators",
+        "Lista todos los generadores .tplbg detectados y su metadata",
+        "Proyectos y Build",
+        [](const ParsedArgs&) {
+            const auto root = engine::generatorsRootDir();
+            const auto entries = engine::listAllGenerators();
+
+            std::cout << color::CYAN << "\n=== GENERADORES .tplbg DETECTADOS ===\n" << color::RESET;
+            std::cout << color::GRAY << "Directorio: " << root.string() << "\n\n" << color::RESET;
+
+            if (entries.empty()) {
+                std::cout << color::YELLOW << "No se encontraron archivos .tplbg.\n\n" << color::RESET;
+                return 1;
+            }
+
+            std::cout << color::BLUE << std::left
+                      << std::setw(22) << "ID"
+                      << std::setw(10) << "KIND"
+                      << std::setw(14) << "CMD"
+                      << "DESCRIPCIÓN" << color::RESET << '\n';
+            std::cout << color::GRAY << std::string(86, '-') << color::RESET << '\n';
+
+            for (const auto& e : entries) {
+                std::string cmdLabel = (e.meta.kind == "project")
+                    ? ("project " + (e.meta.variant == "main" ? e.meta.lang : e.meta.id))
+                    : e.meta.cmd;
+                std::cout << color::GREEN << std::left << std::setw(22) << e.meta.id
+                          << color::YELLOW << std::setw(10) << e.meta.kind
+                          << color::CYAN << std::setw(14) << (e.meta.cmd.empty() ? "-" : e.meta.cmd)
+                          << color::RESET << e.meta.description << '\n';
+                (void)cmdLabel;
+            }
+
+            std::cout << color::GRAY << "\nTotal: " << entries.size()
+                      << " generadores .tplbg cargados.\n\n" << color::RESET;
+            return 0;
+        }
+    });
+
+    registry.registerCommand({
+        "templates", {}, "templates",
         "Lista todas las plantillas .tplb disponibles y su metadata",
         "Proyectos y Build",
         [](const ParsedArgs&) {

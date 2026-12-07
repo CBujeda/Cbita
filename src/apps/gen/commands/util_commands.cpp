@@ -6,14 +6,14 @@
 #include <vector>
 
 #include "core/color.hpp"
+#include "generator_engine/loader/generator_loader.hpp"
 #include "generators/password_generator.hpp"
-#include "generators/projects/project_generator.hpp"
 
 namespace gen::commands {
 
 void printHelp(const CommandRegistry& registry) {
     std::cout << color::CYAN
-              << "\n==================== GEN - GENERADOR DE ARCHIVOS Y PROYECTOS ====================\n"
+              << "\n==================== GEN - MOTOR DE PLANTILLAS (.tplb / .tplbg) ====================\n"
               << color::RESET;
 
     std::cout << color::GRAY
@@ -39,23 +39,22 @@ void printHelp(const CommandRegistry& registry) {
         std::cout << '\n';
     }
 
-    std::cout << color::BLUE << "[Tipos de proyecto disponibles]\n" << color::RESET;
-    for (const auto& p : project_generator::availableProjectTypes()) {
-        std::cout << "  " << color::YELLOW << std::left << std::setw(12) << p.id
-                  << color::RESET << p.description << '\n';
+    std::cout << color::BLUE << "[Proyectos .tplbg detectados]\n" << color::RESET;
+    for (const auto& p : engine::listProjectGenerators()) {
+        std::string label = (p.meta.variant == "main") ? p.meta.lang : p.meta.id;
+        std::cout << "  " << color::YELLOW << std::left << std::setw(18) << label
+                  << color::RESET << p.meta.description << '\n';
     }
 
     std::cout << color::BLUE << "\n[Ejemplos]\n" << color::RESET
-              << "  gen cpp main.cpp                  # Genera main.cpp con int main(int argc, char* argv[])\n"
-              << "  gen cpp Persona.cpp               # Genera plantilla de implementación para Persona\n"
-              << "  gen hpp Persona.hpp               # Genera cabecera con include guards y clase Persona\n"
-              << "  gen class Motor                   # Genera Motor.hpp y Motor.cpp\n"
-              << "  gen java Main.java                # Genera clase Main con public static void main\n"
-              << "  gen java Usuario.java             # Genera plantilla de clase Usuario\n"
-              << "  gen Makefile                      # Genera Makefile profesional para C++\n"
-              << "  gen proyect cpp mi_app            # Genera proyecto C++ completo en ./mi_app/\n"
-              << "  gen templates                     # Muestra todas las plantillas .tplb cargadas\n"
-              << "  gen main.cpp                      # Atajo directo por nombre/extensión\n\n";
+              << "  gen cpp main.cpp                  # Ejecuta generators/cpp/file.tplbg\n"
+              << "  gen class Motor                   # Ejecuta generators/cpp/class.tplbg\n"
+              << "  gen java Main.java                # Ejecuta generators/java/file.tplbg\n"
+              << "  gen Makefile                      # Ejecuta generators/build/makefile.tplbg\n"
+              << "  gen proyect cpp mi_app            # Ejecuta generators/cpp/main.tplbg\n"
+              << "  gen generators                    # Lista todos los .tplbg detectados\n"
+              << "  gen templates                     # Lista todos los .tplb detectados\n"
+              << "  gen main.cpp                      # Atajo automático por extensión\n\n";
 }
 
 void registerUtilCommands(CommandRegistry& registry) {

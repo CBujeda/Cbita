@@ -1,0 +1,10 @@
+@tplbg id=cpp/file; kind=file; cmd=cpp; aliases=c++,cc; ext=.cpp,.cc,.cxx; default_ext=.cpp; desc=Genera .cpp (main.cpp incluye argc/argv, otros generan plantilla)
+
+[run]
+if (STEM_LOWER == "main") {
+    file(TARGET, "cpp/main", GREETING = "Hola desde C++!");
+} else if (IS_CLASS) {
+    file(TARGET, "cpp/class", HEADER_INCLUDE = STEM + ".hpp", CLASS_NAME = CLASS_NAME);
+} else {
+    file(TARGET, "cpp/module", HEADER_INCLUDE = STEM + ".hpp", NAMESPACE = NAMESPACE, STEM = STEM);
+}

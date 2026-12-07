@@ -1,0 +1,4 @@
+@tplbg id=web/css; kind=file; cmd=css; ext=.css; default_ext=.css; desc=Genera una hoja de estilos CSS base
+
+[run]
+file(TARGET, "web/css");

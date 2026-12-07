@@ -1,0 +1,8 @@
+@tplbg id=python/file; kind=file; cmd=py; aliases=python; ext=.py; default_ext=.py; desc=Genera script o módulo Python (.py)
+
+[run]
+if (STEM_LOWER == "main" || STEM_LOWER == "cli" || STEM_LOWER == "run") {
+    file(TARGET, "python/main", MODULE_NAME = STEM);
+} else {
+    file(TARGET, "python/module", MODULE_NAME = STEM);
+}
