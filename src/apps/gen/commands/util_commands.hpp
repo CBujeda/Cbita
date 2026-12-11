@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #ifndef CBITA_GEN_COMMANDS_UTIL_COMMANDS_HPP
 #define CBITA_GEN_COMMANDS_UTIL_COMMANDS_HPP
 

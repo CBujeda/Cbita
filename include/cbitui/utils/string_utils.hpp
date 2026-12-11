@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #ifndef CBITUI_UTILS_STRING_UTILS_HPP
 #define CBITUI_UTILS_STRING_UTILS_HPP
 

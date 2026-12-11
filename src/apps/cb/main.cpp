@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -10,6 +13,8 @@
 #include "config/rc_scanner.hpp"
 #include "utils/cliCompletion.hpp"
 #include "utils/exeInfo.hpp"
+#include "utils/licenseInfo.hpp"
+#include "version/v_checker.hpp"
 
 namespace fs = std::filesystem;
 
@@ -26,6 +31,7 @@ void printHelp(std::string_view programName) {
               << "                          --rc <archivo> (repetible; por defecto todos los detectados)\n"
               << "  config --remove       Elimina el bloque gestionado por Cbita de los RC detectados\n"
               << "  status                Alias de 'config --status'\n"
+              << "  version               Muestra versión, autoría y licencia (usa '--get' para comprobar actualizaciones)\n"
               << "  help                  Muestra esta ayuda\n";
 }
 
@@ -149,8 +155,10 @@ Utils::CliCompletion buildCompletion() {
     completion.addCommand(std::move(configDef));
 
     completion.addCommand("status", "Muestra los archivos RC detectados y el estado actual");
+    completion.addCommand("version", "Muestra versión, autoría y licencia (o '--get' para comprobar actualizaciones)");
     completion.addCommand("help", "Muestra la ayuda");
     completion.addFlag("-h", "--help", "Muestra la ayuda");
+    completion.addFlag("-v", "--version", "Muestra versión, autoría y licencia");
     return completion;
 }
 
@@ -179,7 +187,7 @@ int main(int argc, char* argv[]) {
     if (cmd == "status") {
         return printStatus(homeDir, binDir);
     }
-
+    
     if (cmd == "config") {
         if (argc == 2) {
             return cb::config::runConfigTui(homeDir, binDir);
@@ -204,7 +212,21 @@ int main(int argc, char* argv[]) {
         printHelp(argv[0]);
         return 1;
     }
+    
+    if (cmd == "-v" || cmd == "--version") {
+        Utils::License::printVersionNotice("cb", "0.0.1");
+        return 0;
+    }
 
+    if (cmd == "version") {
+        if (argc >= 3 && std::string_view(argv[2]) == "--get") {
+            cb_version_checker::Checker ckr;
+            return 0;
+        }
+        Utils::License::printVersionNotice("cb", "0.0.1");
+        return 0;
+    }
+    
     std::cerr << "Comando desconocido: '" << cmd << "'. Usa 'cb help' para ver las opciones.\n";
     return 1;
 }

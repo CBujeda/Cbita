@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -12,6 +15,7 @@
 #include "generator_engine/loader/generator_loader.hpp"
 #include "generator_engine/runner.hpp"
 #include "utils/cliCompletion.hpp"
+#include "utils/licenseInfo.hpp"
 
 namespace {
 
@@ -58,6 +62,7 @@ Utils::CliCompletion buildCompletion(const gen::CommandRegistry& registry) {
 
     completion.addFlag("-f", "--force", "Sobrescribe archivos existentes");
     completion.addFlag("-h", "--help", "Muestra la ayuda");
+    completion.addFlag("-v", "--version", "Muestra versión, autoría y licencia");
     return completion;
 }
 
@@ -78,6 +83,10 @@ int main(int argc, char* argv[]) {
     }
 
     std::string_view requested = argv[1];
+    if (requested == "-v" || requested == "--version") {
+        Utils::License::printVersionNotice("gen", "1.2.0");
+        return 0;
+    }
     std::vector<std::string_view> remainingArgs;
     remainingArgs.reserve(static_cast<std::size_t>(argc - 2));
     for (int i = 2; i < argc; ++i) {

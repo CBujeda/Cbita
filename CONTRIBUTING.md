@@ -1,0 +1,116 @@
+# Guía de Contribución / Contributing Guide
+
+¡Gracias por tu interés en contribuir a **Cbita**! / Thank you for your interest in contributing to **Cbita**!
+
+> **Creadora original / Original creator:** Clara Bujeda Muñoz ([@CBujeda](https://github.com/CBujeda))  
+> **Proyecto original / Original project:** <https://github.com/CBujeda/Cbita>
+
+---
+
+## Español
+
+### 1. Política de uso de Inteligencia Artificial (IA)
+En **Cbita** valoramos el código comprendido, mantenible y revisado por personas:
+- **No se permiten contribuciones de código programadas al 100% por IA.**
+- **No se aceptan Pull Requests generados de forma autónoma por agentes de IA sin revisión humana real**, sin comprensión del código ni verificación manual.
+- **Sí se permite** usar IA como herramienta de apoyo o consulta puntual (dudas de C++, depuración, ideas de diseño o revisión de errores), siempre que el contribuidor **escriba, entienda, revise y pruebe personalmente** cada línea que envía.
+- **Sí se permite** el uso de IA para la **generación o redacción de documentación** (por ejemplo, `README.md`, guías o comentarios explicativos), siempre que sea revisada y refleje con precisión el funcionamiento real del código.
+- Las PRs con señales evidentes de código autogenerado sin criterio o sin pruebas reales podrán cerrarse directamente.
+
+### 2. Estructura del proyecto y cómo añadir una nueva app
+El [Makefile](Makefile) descubre automáticamente cualquier aplicación dentro de `src/apps/<nombre_app>/` y genera su binario en `bin/<nombre_app>`.
+
+#### Estructura recomendada
+```text
+src/apps/<mi_app>/
+├── README.md             # Documentación propia de la app (obligatoria)
+├── main.cpp              # Punto de entrada (CLI, --help, --version, CliCompletion)
+├── <modulo>.hpp          # Cabeceras internas de la app (opcional)
+├── <modulo>.cpp          # Implementación de módulos internos (opcional)
+└── assets/               # Recursos propios de la app (si los necesita)
+```
+
+#### Pasos para añadir una nueva app
+1. **Crea la carpeta y el código fuente** en `src/apps/<mi_app>/` con al menos `main.cpp`.
+   - El `Makefile` añade automáticamente `-Iinclude` y `-Isrc/apps/<mi_app>` y enlaza con `libcbita_utils.a` (`CbitUI`, `mininet_b`, `cliCompletion`, `exeInfo`, `fileUtils`, `licenseInfo`).
+2. **Incluye la cabecera SPDX** al principio de cada archivo `.cpp` y `.hpp` nuevo, indicando el nombre de quien(es) hayan creado el archivo:
+   ```cpp
+   // SPDX-License-Identifier: GPL-3.0-or-later
+   // Copyright (C) 2026 [Tu Nombre] (https://github.com/CBujeda/Cbita)
+   ```
+3. **Soporta autocompletado, ayuda y versión** en `main.cpp`:
+   - Usa `Utils::CliCompletion` (`include/utils/cliCompletion.hpp`) con `-h`/`--help` y `-v`/`--version`.
+   - Muestra el aviso de versión y licencia con `Utils::License::printVersionNotice("<mi_app>", "<version>")` (`include/utils/licenseInfo.hpp`).
+4. **Incluye documentación propia de la app:**
+   - Crea un `README.md` dentro de `src/apps/<mi_app>/` (p. ej. `src/apps/<mi_app>/README.md`) explicando qué hace la app, sus comandos/opciones y ejemplos de uso.
+5. **Registra la app en Cbita:**
+   - Añade el comando y sus subcomandos a `listaComandos` en [src/apps/ayuda/ayuda.cpp](src/apps/ayuda/ayuda.cpp).
+   - Añade la app y el enlace a su documentación en [README.md](README.md).
+6. **Añade tests** (si aplica) en `tests/test_<mi_app>.cpp` (se detectan y ejecutan automáticamente con `make test`).
+7. **Verifica compilación y tests:**
+   ```bash
+   make list       # Comprueba que tu nueva app se detecta automáticamente
+   make <mi_app>   # Compila solo tu app
+   make            # Compila toda la suite
+   make test       # Ejecuta todos los tests sin fallos ni warnings
+   ```
+
+### 3. Requisitos para Pull Requests y Licencia
+- El código debe compilar en **C++17** con `-Wall -Wextra` sin errores ni warnings nuevos.
+- Todas las contribuciones se aceptan bajo la licencia **GNU GPLv3** (consulta [LICENSE](LICENSE) y [NOTICE](NOTICE)).
+- Al aceptarse tu contribución, puedes añadir tu nombre a [CONTRIBUTORS.md](CONTRIBUTORS.md), manteniendo siempre la autoría original de **Clara Bujeda Muñoz** y el enlace al proyecto original.
+
+---
+
+## English
+
+### 1. Artificial Intelligence (AI) Usage Policy
+In **Cbita**, we value human-understood, maintainable, and carefully reviewed code:
+- **100% AI-generated programming is NOT allowed.**
+- **Pull Requests produced autonomously by AI agents without thorough human review**, understanding, and manual verification will not be accepted.
+- **AI consultations ARE allowed** as an assistive tool (C++ questions, debugging help, design ideas, or error analysis), as long as the contributor **personally writes, understands, reviews, and tests** every line submitted.
+- **AI-assisted documentation generation IS allowed** (e.g., `README.md`, usage guides, or explanatory comments), provided it is reviewed and accurately reflects the actual behavior of the code.
+- PRs showing clear signs of unreviewed autogenerated code may be closed without merge.
+
+### 2. Project Structure & How to Add a New App
+The [Makefile](Makefile) automatically discovers every application inside `src/apps/<app_name>/` and builds its standalone binary into `bin/<app_name>`.
+
+#### Recommended layout
+```text
+src/apps/<my_app>/
+├── README.md             # App-specific documentation (required)
+├── main.cpp              # Entry point (CLI, --help, --version, CliCompletion)
+├── <module>.hpp          # App-internal headers (optional)
+├── <module>.cpp          # App-internal implementation (optional)
+└── assets/               # App-specific assets (if needed)
+```
+
+#### Steps to add a new app
+1. **Create the directory and source files** under `src/apps/<my_app>/` with at least `main.cpp`.
+   - The `Makefile` automatically adds `-Iinclude` and `-Isrc/apps/<my_app>` and links against `libcbita_utils.a` (`CbitUI`, `mininet_b`, `cliCompletion`, `exeInfo`, `fileUtils`, `licenseInfo`).
+2. **Include the SPDX header** at the top of every new `.cpp` and `.hpp` file, listing the name(s) of the file's creator(s):
+   ```cpp
+   // SPDX-License-Identifier: GPL-3.0-or-later
+   // Copyright (C) 2026 [Your Name] (https://github.com/CBujeda/Cbita)
+   ```
+3. **Support completion, help, and version** in `main.cpp`:
+   - Use `Utils::CliCompletion` (`include/utils/cliCompletion.hpp`) with `-h`/`--help` and `-v`/`--version`.
+   - Print the version and license notice using `Utils::License::printVersionNotice("<my_app>", "<version>")` (`include/utils/licenseInfo.hpp`).
+4. **Include app-specific documentation:**
+   - Add a `README.md` inside `src/apps/<my_app>/` (e.g., `src/apps/<my_app>/README.md`) documenting what the app does, its commands/options, and usage examples.
+5. **Register the app in Cbita:**
+   - Add the command and its subcommands to `listaComandos` in [src/apps/ayuda/ayuda.cpp](src/apps/ayuda/ayuda.cpp).
+   - Document it and link its documentation in [README.md](README.md).
+6. **Add tests** (when applicable) in `tests/test_<my_app>.cpp` (automatically picked up by `make test`).
+7. **Build and test:**
+   ```bash
+   make list       # Verify your new app is auto-detected
+   make <my_app>   # Build only your app
+   make            # Build the entire suite
+   make test       # Run all tests cleanly
+   ```
+
+### 3. Pull Request & Licensing Requirements
+- Code must build cleanly under **C++17** with `-Wall -Wextra`.
+- All contributions are accepted under the **GNU GPLv3** license (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+- Once merged, you may add yourself to [CONTRIBUTORS.md](CONTRIBUTORS.md), always preserving the original authorship of **Clara Bujeda Muñoz** and attribution to the original project.

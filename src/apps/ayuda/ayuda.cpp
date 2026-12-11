@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #include <iostream>
 #include <filesystem>
 #include <iomanip>
@@ -5,6 +8,7 @@
 #include <string_view>
 #include "utils/cliCompletion.hpp"
 #include "utils/exeInfo.hpp"
+#include "utils/licenseInfo.hpp"
 
 namespace fs = std::filesystem;
 
@@ -126,20 +130,28 @@ void mostrarTablaAyuda() {
         std::cout << Color::GRIS << "-----------------------------------------------------------------------------------\n" << Color::RESET;
     }
 
-    std::cout << Color::CIAN << "===================================================================================\n\n" << Color::RESET;
+    std::cout << Color::CIAN << "===================================================================================\n" << Color::RESET;
+    std::cout << Color::GRIS
+              << "Cbita — Copyright (C) 2026 " << Utils::License::kAuthor
+              << " (" << Utils::License::kLicenseName << ") — "
+              << Utils::License::kRepoUrl << '\n'
+              << Color::RESET << '\n';
 }
 
 int main(int argc, char* argv[]) {
     Utils::CliCompletion completion("ayuda", "Lista de comandos y ejecutables de Cbita");
     completion.addCommand("list", "Lista todos los ejecutables existentes en bin/");
     completion.addFlag("-h", "--help", "Muestra la tabla de ayuda");
+    completion.addFlag("-v", "--version", "Muestra versión, autoría y licencia");
     if (completion.handle(argc, argv)) {
         return 0;
     }
 
     std::string_view argumento = (argc > 1) ? argv[1] : "";
 
-    if (argumento == "list") {
+    if (argumento == "-v" || argumento == "--version") {
+        Utils::License::printVersionNotice("ayuda", "0.1.0");
+    } else if (argumento == "list") {
         listarEjecutables();
     } else {
         mostrarTablaAyuda();

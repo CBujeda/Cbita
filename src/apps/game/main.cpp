@@ -1,7 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Clara Bujeda Muñoz (https://github.com/CBujeda/Cbita)
+
 #include "games/marcianos/marcianos.hpp"
 #include "games/pong/pong.hpp"
 #include "games/wordle/wordle.hpp"
 #include "utils/cliCompletion.hpp"
+#include "utils/licenseInfo.hpp"
 
 #include <functional>
 #include <iostream>
@@ -80,6 +84,7 @@ int main(int argc, char* argv[]) {
     completion.addCommand("list", "Muestra la lista de juegos disponibles");
     completion.addCommand("help", "Muestra esta ayuda");
     completion.addFlag("-h", "--help", "Muestra esta ayuda");
+    completion.addFlag("-v", "--version", "Muestra versión, autoría y licencia");
     if (completion.handle(argc, argv)) {
         return 0;
     }
@@ -90,6 +95,11 @@ int main(int argc, char* argv[]) {
     }
 
     const std::string_view command = argv[1];
+
+    if (command == "-v" || command == "--version") {
+        Utils::License::printVersionNotice("game", "0.1.2");
+        return 0;
+    }
 
     if (command == "help" || command == "-h" || command == "--help") {
         printHelp(argv[0]);
