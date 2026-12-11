@@ -31,9 +31,15 @@ OBJ_DIR      := $(BUILD_DIR)/obj
 BIN_DIR      := bin
 
 CPPFLAGS := -I$(INC_DIR) -MMD -MP
-CXXFLAGS := $(STD) $(WARN) $(OPT)
-LDFLAGS  := -L$(LIB_DIR)
+CXXFLAGS := $(STD) $(WARN) $(OPT) -pthread
+LDFLAGS  := -L$(LIB_DIR) -pthread
 LIBS     :=
+
+# Enlace automático con OpenSSL si está instalado (soporte HTTPS en mininet_b)
+ifeq ($(shell pkg-config --exists openssl 2>/dev/null && echo yes),yes)
+    CPPFLAGS += -DMININET_B_HAS_OPENSSL $(shell pkg-config --cflags openssl)
+    LIBS     += $(shell pkg-config --libs openssl)
+endif
 
 # Enlace automático con lib/libCLI11.a si está presente
 ifneq ($(wildcard $(LIB_DIR)/libCLI11.a),)
