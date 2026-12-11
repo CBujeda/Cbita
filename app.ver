@@ -1,5 +1,5 @@
 +++
-version = "0.0.1 : 04"
+version = "0.0.1 : 05"
 date = "2026-12-11"
 is_release = false
 stage = "pre beta"
@@ -18,6 +18,12 @@ repo = "https://github.com/CBujeda/Cbita"
 - mininet_b   v1.0.0
 
 # History
+
+
+## - 2026-12-12 (beta : 0.0.1 : 05)
+* Licencias y app publica
+* comando version --get  { Recoge la versión del repo } 
+code: -> https://github.com/CBujeda/Cbita/tree/dbea560c64a417d154b558bcd60fdd25592fec37
 
 ## - 2026-12-11 (beta : 0.0.1 : 04)
 * Libreria mininet_b de conexión y desarga
