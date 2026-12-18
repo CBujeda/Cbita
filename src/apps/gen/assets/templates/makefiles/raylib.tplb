@@ -1,0 +1,89 @@
+@tplb id=makefiles/raylib; lang=cpp; ext=Makefile; role=build; desc=Makefile para proyectos C++17 con raylib
+# ==============================================================================
+# {{PROJECT_NAME}} - Makefile para proyecto C++17 con raylib
+# Generado por gen
+# ==============================================================================
+
+PROJECT_NAME ?= {{PROJECT_NAME}}
+
+CXX      ?= g++
+STD      := -std=c++17
+WARN     := -Wall -Wextra -Wpedantic
+OPT      := -O2
+
+ifeq ($(DEBUG),1)
+    OPT  := -g -O0 -DDEBUG
+endif
+
+# --- Directorios --------------------------------------------------------------
+SRC_DIR    := src
+INC_DIR    := include
+LIB_DIR    := lib
+ASSETS_DIR := assets
+BUILD_DIR  := build
+OBJ_DIR    := $(BUILD_DIR)/obj
+BIN_DIR    := $(BUILD_DIR)/bin
+
+# --- Raylib (pkg-config con respaldo para Linux) ------------------------------
+RAYLIB_CFLAGS := $(shell pkg-config --cflags raylib 2>/dev/null)
+RAYLIB_LIBS   := $(shell pkg-config --libs raylib 2>/dev/null)
+
+ifeq ($(strip $(RAYLIB_LIBS)),)
+    RAYLIB_LIBS := -lraylib
+endif
+
+PLATFORM_LIBS := -lGL -lm -lpthread -ldl -lrt -lX11
+
+# --- Flags --------------------------------------------------------------------
+CPPFLAGS := -I$(INC_DIR) $(RAYLIB_CFLAGS) -MMD -MP
+CXXFLAGS := $(STD) $(WARN) $(OPT)
+LDFLAGS  := -L$(LIB_DIR)
+LIBS     := $(RAYLIB_LIBS) $(PLATFORM_LIBS)
+
+# --- Descubrimiento automático de fuentes -------------------------------------
+SRCS   := $(sort $(shell find $(SRC_DIR) -type f -name '*.cpp' 2>/dev/null))
+OBJS   := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS   := $(OBJS:.o=.d)
+TARGET := $(BIN_DIR)/$(PROJECT_NAME)
+
+.PHONY: all run debug clean rebuild info help
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS) $(LIBS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+
+run: all
+	./$(TARGET) $(ARGS)
+
+debug:
+	$(MAKE) DEBUG=1 rebuild
+
+# --- Utilidades ---------------------------------------------------------------
+clean:
+	rm -rf $(BUILD_DIR)
+
+rebuild: clean all
+
+info:
+	@echo "Proyecto:      $(PROJECT_NAME)"
+	@echo "Binario:       $(TARGET)"
+	@echo "Fuentes:       $(SRCS)"
+	@echo "Raylib CFLAGS: $(RAYLIB_CFLAGS)"
+	@echo "Raylib LIBS:   $(RAYLIB_LIBS)"
+
+help:
+	@echo "Uso: make [target] [DEBUG=1] [ARGS='...']"
+	@echo "  all      Compila el proyecto en $(TARGET)"
+	@echo "  run      Compila y ejecuta $(TARGET)"
+	@echo "  debug    Compila con símbolos de depuración (DEBUG=1)"
+	@echo "  info     Muestra archivos y flags detectados"
+	@echo "  clean    Elimina $(BUILD_DIR)/"
+	@echo "  rebuild  Limpia y recompila todo"
+
+-include $(DEPS)

@@ -1,0 +1,23 @@
+@tplb id=raylib/main_basic; lang=cpp; ext=.cpp; role=main_project; desc=Punto de entrada básico con ventana y game loop en raylib
+#include "raylib.h"
+
+int main() {
+    constexpr int screenWidth = 800;
+    constexpr int screenHeight = 450;
+
+    InitWindow(screenWidth, screenHeight, "{{PROJECT_NAME}}");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        // Actualizar estado aquí
+
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawText("Hola desde {{PROJECT_NAME}}!", 220, 200, 24, DARKGRAY);
+        DrawText("Pulsa ESC para salir", 290, 240, 18, GRAY);
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}

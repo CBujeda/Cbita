@@ -1,0 +1,24 @@
+@tplbg id=raylib-basic/main; kind=project; lang=raylib-basic; variant=main; desc=Proyecto básico C++17 con raylib (src, include, assets, build, Makefile)
+
+[dirs]
+assets
+build
+docs
+include
+lib
+src
+
+[use]
+build/gitignore  LANG=cpp
+
+[files]
+Makefile         <- makefiles/raylib    PROJECT_NAME={{PROJECT_NAME}}
+src/main.cpp     <- raylib/main_basic   PROJECT_NAME={{PROJECT_NAME}}
+docs/README.md   <- docs/docs_readme    PROJECT_NAME={{PROJECT_NAME}}
+README.md        <- docs/readme_raylib  PROJECT_NAME={{PROJECT_NAME}}
+assets/.gitkeep  <- @empty
+include/.gitkeep <- @empty
+lib/.gitkeep     <- @empty
+
+[next_steps]
+make && make run

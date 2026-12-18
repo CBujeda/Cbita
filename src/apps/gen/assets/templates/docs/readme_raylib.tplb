@@ -1,0 +1,36 @@
+@tplb id=docs/readme_raylib; lang=markdown; ext=.md; role=project_readme; desc=README.md para proyectos C++17 con raylib
+# {{PROJECT_NAME}}
+
+Proyecto C++17 básico con [raylib](https://www.raylib.com/) generado automáticamente con `gen`.
+
+## Requisitos
+
+- Compilador compatible con C++17 (`g++` o `clang++`)
+- `make`
+- `raylib` instalado en el sistema (detectado automáticamente vía `pkg-config` o enlazado con las librerías estándar en Linux)
+
+## Estructura del proyecto
+
+```text
+.
+├── assets/              # Recursos del juego (texturas, fuentes, sonidos)
+├── build/               # Artefactos de compilación (objetos y binario)
+├── docs/                # Documentación técnica
+├── include/             # Cabeceras propias (.hpp)
+├── lib/                 # Librerías externas opcionales
+├── src/                 # Código fuente (.cpp)
+├── Makefile             # Sistema de compilación
+└── README.md
+```
+
+## Compilación y uso
+
+```bash
+make            # Compilar en modo release
+make run        # Compilar y ejecutar
+make debug      # Compilar con símbolos de depuración (DEBUG=1)
+make info       # Ver archivos y flags de raylib detectados
+make clean      # Limpiar artefactos de compilación
+make rebuild    # Limpiar y recompilar todo
+make help       # Ver todos los targets disponibles
+```
