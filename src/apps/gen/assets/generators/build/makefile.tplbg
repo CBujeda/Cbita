@@ -1,0 +1,33 @@
+@tplbg id=build/makefile; kind=file; cmd=Makefile; aliases=makefile; ext=Makefile; args=optional; suggestions=cpp,c,java; desc=Genera un Makefile listo para compilar, depurar y ejecutar tests
+
+[run]
+string lang = "cpp";
+string name = PROJECT_NAME;
+
+if (defined("LANG") && LANG != "") {
+    lang = lower(LANG);
+} else if (ARG_COUNT == 1) {
+    string a0 = lower(ARG_0);
+    if (a0 == "cpp" || a0 == "c++" || a0 == "c" || a0 == "java") {
+        lang = a0;
+    } else {
+        name = ARG_0;
+    }
+} else if (ARG_COUNT >= 2) {
+    lang = lower(ARG_0);
+    name = ARG_1;
+}
+
+if (lang == "c++") {
+    lang = "cpp";
+}
+
+if (lang == "cpp") {
+    file("Makefile", "makefiles/cpp", PROJECT_NAME = name);
+} else if (lang == "c") {
+    file("Makefile", "makefiles/c", PROJECT_NAME = name);
+} else if (lang == "java") {
+    file("Makefile", "makefiles/java", PROJECT_NAME = name);
+} else {
+    file("Makefile", "makefiles/cpp", PROJECT_NAME = name);
+}

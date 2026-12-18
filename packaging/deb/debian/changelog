@@ -1,3 +1,11 @@
+cbita-gen (1.2.0-2) unstable; urgency=medium
+
+  * Anchor /bin/, /build/, and /dist/ in .gitignore so
+    src/apps/gen/assets/generators/build/ (makefile.tplbg, gitignore.tplbg)
+    is tracked and included in CI-built packages.
+
+ -- Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>  Fri, 18 Dec 2026 13:30:00 +0100
+
 cbita-gen (1.2.0-1) unstable; urgency=medium
 
   * Initial Debian package release of cbita-gen (gen 1.2.0) from Cbita.

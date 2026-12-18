@@ -1,0 +1,25 @@
+@tplbg id=build/gitignore; kind=file; cmd=gitignore; ext=.gitignore; args=optional; suggestions=cpp,c,java,python,web; desc=Genera archivo .gitignore adaptado al lenguaje
+
+[run]
+string lang = "cpp";
+if (defined("LANG") && LANG != "") {
+    lang = lower(LANG);
+} else if (ARG_COUNT >= 1) {
+    lang = lower(ARG_0);
+}
+
+if (lang == "c" || lang == "c++") {
+    lang = "cpp";
+} else if (lang == "py") {
+    lang = "python";
+}
+
+if (lang == "cpp") {
+    file(".gitignore", "gitignore/cpp");
+} else if (lang == "java") {
+    file(".gitignore", "gitignore/java");
+} else if (lang == "python") {
+    file(".gitignore", "gitignore/python");
+} else {
+    file(".gitignore", "gitignore/web");
+}
