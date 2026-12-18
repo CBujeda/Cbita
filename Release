@@ -1,0 +1,23 @@
+Architectures: amd64
+Codename: stable
+Date: Fri, 18 Dec 2026 12:35:08 +0000
+Description: APT repository for Cbita packages
+Label: Cbita APT Repository
+Origin: Cbita
+Suite: stable
+MD5Sum:
+ 3528049d7ec6ab5d3b6ecd1c52d54a99             1960 Packages
+ dbc04d9abcd20f879749ebf00fc7c85e              792 Packages.gz
+ aea0e39842ab2e93848ab4cb951425f1              179 Release
+SHA1:
+ 975f8d1a8872982bc0c0161c2e2bec5485204250             1960 Packages
+ bbbacc92da22c5a490b4a531b5487d273ffc6486              792 Packages.gz
+ ead57378e914601a2ff8658c12f0f9f7cae1eba0              179 Release
+SHA256:
+ 7d96179816eed39ddd6987ff820051bc9ae2597e0dffe2ffbc13fcc38d5dd76c             1960 Packages
+ 153f422ec3aee9a2fc4b680553ce7fb9619a39d8336710269d50db5ffe1372a0              792 Packages.gz
+ b8ac16c47ae5d39711a0efa75b9b74ee46fc1ac261ba37e38944815e8f41d7f7              179 Release
+SHA512:
+ a557cf5da579040d2c4b41927f32761cdf495402807e2239920807bb996a003124d29cb4c00e36d4972cc5ad1e16fde70bc28d195a2584cad578b6ebd91063d1             1960 Packages
+ ff094a637a8792f56c015dfdcd656c18ea7925619ea5aa90ba91a7a2f514549fa876feff5ee423da42874e198b2fe8ae4ec1e818f4bb981dc1c0b3b38df86a4f              792 Packages.gz
+ 0d3af8002267336409ad52dcedc36b038bf0abad2404341fa046d305936828ad26d83f941a7902abf2690be4b0c72c4fdda5def692d640548af098e536b462f1              179 Release
