@@ -1,0 +1,119 @@
+name: Release cbita-gen (.deb)
+
+on:
+  push:
+    tags:
+      - 'gen-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            debhelper \
+            dpkg-dev \
+            apt-utils \
+            gnupg \
+            lintian
+
+      - name: Build cbita-gen .deb package
+        run: ./packaging/deb/build.sh
+
+      - name: Upload .deb to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/gen-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/*.deb --clobber
+          else
+            gh release create "${TAG}" dist/*.deb \
+              --title "${TAG}" \
+              --generate-notes
+          fi
+
+      - name: Prepare existing gh-pages APT repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git clone --depth 1 --branch gh-pages \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apt-repo 2>/dev/null; then
+            rm -rf apt-repo/.git
+          else
+            mkdir -p apt-repo
+          fi
+          mkdir -p apt-repo/pool
+          cp -f dist/*.deb apt-repo/pool/
+          touch apt-repo/.nojekyll
+
+      - name: Generate and sign APT repository metadata
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          GNUPGHOME="$(mktemp -d)"
+          chmod 700 "${GNUPGHOME}"
+          export GNUPGHOME
+          trap 'rm -rf "${GNUPGHOME}"' EXIT
+
+          printf '%s\n' "${GPG_PRIVATE_KEY}" | gpg --batch --import
+          KEY_FPR="$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "fpr" { print $10; exit }')"
+          if [ -z "${KEY_FPR}" ]; then
+            echo "Error: no se pudo importar la clave privada GPG." >&2
+            exit 1
+          fi
+
+          gpg --batch --armor --export "${KEY_FPR}" > apt-repo/cbita.asc
+
+          cd apt-repo
+          dpkg-scanpackages --multiversion pool > Packages
+          gzip -k -f Packages
+          rm -f Release Release.gpg InRelease
+
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="Cbita" \
+            -o APT::FTPArchive::Release::Label="Cbita APT Repository" \
+            -o APT::FTPArchive::Release::Suite="stable" \
+            -o APT::FTPArchive::Release::Codename="stable" \
+            -o APT::FTPArchive::Release::Architectures="amd64" \
+            -o APT::FTPArchive::Release::Description="APT repository for Cbita packages" \
+            release . > Release
+
+          printf '%s' "${GPG_PASSPHRASE}" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --default-key "${KEY_FPR}" --digest-algo SHA256 \
+            -abs -o Release.gpg Release
+
+          printf '%s' "${GPG_PASSPHRASE}" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --default-key "${KEY_FPR}" --digest-algo SHA256 \
+            --clearsign -o InRelease Release
+
+      - name: Publish APT repository to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd apt-repo
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(apt): publish ${GITHUB_REF_NAME}"
+          git push --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            gh-pages
