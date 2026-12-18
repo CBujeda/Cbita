@@ -9,11 +9,12 @@
 
 CXX      ?= g++
 AR       ?= ar
+INSTALL  ?= install
 ARFLAGS  := rcs
 
 STD      := -std=c++17
 WARN     := -Wall -Wextra
-OPT      := -O2
+OPT      ?= -O2
 
 ifeq ($(DEBUG),1)
     OPT  := -g -O0 -DDEBUG
@@ -30,22 +31,49 @@ BUILD_DIR    := build
 OBJ_DIR      := $(BUILD_DIR)/obj
 BIN_DIR      := bin
 
-CPPFLAGS := -I$(INC_DIR) -MMD -MP
-CXXFLAGS := $(STD) $(WARN) $(OPT) -pthread
-LDFLAGS  := -L$(LIB_DIR) -pthread
-LIBS     :=
+CPPFLAGS += -I$(INC_DIR) -MMD -MP
+CXXFLAGS += $(STD) $(WARN) $(OPT) -pthread
+LDFLAGS  += -pthread -Wl,--as-needed
+LIBS     ?=
+
+# Opciones de dependencias (útiles para empaquetado desde código fuente)
+USE_OPENSSL        ?= auto
+USE_PREBUILT_CLI11 ?= 1
 
 # Enlace automático con OpenSSL si está instalado (soporte HTTPS en mininet_b)
+ifneq ($(USE_OPENSSL),0)
 ifeq ($(shell pkg-config --exists openssl 2>/dev/null && echo yes),yes)
     CPPFLAGS += -DMININET_B_HAS_OPENSSL $(shell pkg-config --cflags openssl)
     LIBS     += $(shell pkg-config --libs openssl)
 endif
+endif
 
-# Enlace automático con lib/libCLI11.a si está presente
+# Enlace automático con lib/libCLI11.a si está presente y habilitado
+ifeq ($(USE_PREBUILT_CLI11),1)
 ifneq ($(wildcard $(LIB_DIR)/libCLI11.a),)
     CPPFLAGS += -DCLI11_COMPILE
+    LDFLAGS  += -L$(LIB_DIR)
     LIBS     += -lCLI11
 endif
+endif
+
+# --- Rutas estándar de instalación (FHS / DESTDIR / PREFIX) -------------------
+DESTDIR          ?=
+PREFIX           ?= /usr/local
+BINDIR           ?= $(PREFIX)/bin
+DATAROOTDIR      ?= $(PREFIX)/share
+DATADIR          ?= $(DATAROOTDIR)
+DOCDIR           ?= $(DATAROOTDIR)/doc
+MANDIR           ?= $(DATAROOTDIR)/man
+BASHCOMPDIR      ?= $(DATAROOTDIR)/bash-completion/completions
+ZSHCOMPDIR       ?= $(DATAROOTDIR)/zsh/vendor-completions
+FISHCOMPDIR      ?= $(DATAROOTDIR)/fish/vendor_completions.d
+
+GEN_PKG_NAME     ?= cbita-gen
+GEN_BIN_NAME     ?= gen
+GEN_DATADIR      ?= $(DATADIR)/$(GEN_PKG_NAME)
+GEN_DOCDIR       ?= $(DOCDIR)/$(GEN_PKG_NAME)
+INSTALL_LICENSE  ?= 1
 
 UTILS_LIB := $(BUILD_DIR)/libcbita_utils.a
 
@@ -82,7 +110,7 @@ GEN_GEN_SRCS    := $(sort $(shell find $(GEN_GEN_SRC_DIR) -type f -name '*.tplbg
 GEN_GEN_DSTS    := $(patsubst $(GEN_GEN_SRC_DIR)/%.tplbg,$(GEN_GEN_DST_DIR)/%.tplbg,$(GEN_GEN_SRCS))
 
 # --- Targets principales ------------------------------------------------------
-.PHONY: all utils apps gen-assets test examples clean rebuild list help
+.PHONY: all utils apps gen-assets test test-gen examples install-gen uninstall-gen deb-gen deb-clean clean rebuild list help
 
 all: $(APP_BINS) gen-assets
 
@@ -118,7 +146,7 @@ APP_DEPS  += $$($(1)_DEPS)
 
 $(OBJ_DIR)/apps/$(1)/%.o: $(APPS_DIR)/$(1)/%.cpp
 	@mkdir -p $$(dir $$@)
-	$(CXX) $(CPPFLAGS) -I$(APPS_DIR)/$(1) $(CXXFLAGS) -c $$< -o $$@
+	$(CXX) $$(CPPFLAGS) -I$(APPS_DIR)/$(1) $$(CXXFLAGS) -c $$< -o $$@
 
 $(BIN_DIR)/$(1): $$($(1)_OBJS) $(UTILS_LIB)
 	@mkdir -p $(BIN_DIR)
@@ -135,6 +163,7 @@ endef
 $(foreach app,$(APPS),$(eval $(call APP_TEMPLATE,$(app))))
 
 # Garantiza que `make gen` sincronice siempre las plantillas .tplb en bin/assets/gen/templates
+$(gen_OBJS): override CPPFLAGS += -DCBITA_GEN_DATADIR=\"$(GEN_DATADIR)\"
 gen: gen-assets
 
 # --- Compilación y ejecución de tests -----------------------------------------
@@ -147,6 +176,10 @@ $(BUILD_DIR)/tests/test_gen_engine: $(TESTS_DIR)/test_gen_engine.cpp $(GEN_ENGIN
 $(BUILD_DIR)/tests/%: $(TESTS_DIR)/%.cpp $(UTILS_LIB)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(UTILS_LIB) -o $@ $(LDFLAGS) $(LIBS)
+
+test-gen: $(BUILD_DIR)/tests/test_gen_engine gen-assets
+	@echo "=== Ejecutando $(BUILD_DIR)/tests/test_gen_engine ==="
+	./$(BUILD_DIR)/tests/test_gen_engine
 
 test: $(TEST_BINS)
 	@if [ -z "$(TEST_BINS)" ]; then \
@@ -165,6 +198,46 @@ $(BUILD_DIR)/examples/%: $(EXAMPLES_DIR)/%.cpp $(UTILS_LIB)
 
 examples: $(EXAMPLE_BINS)
 
+# --- Instalación y empaquetado de gen -----------------------------------------
+install-gen: gen
+	$(INSTALL) -Dm755 $(BIN_DIR)/gen "$(DESTDIR)$(BINDIR)/$(GEN_BIN_NAME)"
+	@cd $(GEN_TPL_SRC_DIR) && find . -type f -name '*.tplb' \
+		-exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(GEN_DATADIR)/templates/{}' \;
+	@cd $(GEN_GEN_SRC_DIR) && find . -type f -name '*.tplbg' \
+		-exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(GEN_DATADIR)/generators/{}' \;
+	@if [ -f packaging/common/completions/gen.bash ]; then \
+		$(INSTALL) -Dm644 packaging/common/completions/gen.bash "$(DESTDIR)$(BASHCOMPDIR)/$(GEN_BIN_NAME)"; \
+	fi
+	@if [ -f packaging/common/completions/_gen ]; then \
+		$(INSTALL) -Dm644 packaging/common/completions/_gen "$(DESTDIR)$(ZSHCOMPDIR)/_$(GEN_BIN_NAME)"; \
+	fi
+	@if [ -f packaging/common/completions/gen.fish ]; then \
+		$(INSTALL) -Dm644 packaging/common/completions/gen.fish "$(DESTDIR)$(FISHCOMPDIR)/$(GEN_BIN_NAME).fish"; \
+	fi
+	@if [ -f packaging/common/man/gen.1 ]; then \
+		$(INSTALL) -Dm644 packaging/common/man/gen.1 "$(DESTDIR)$(MANDIR)/man1/$(GEN_BIN_NAME).1"; \
+	fi
+	$(INSTALL) -Dm644 NOTICE "$(DESTDIR)$(GEN_DOCDIR)/NOTICE"
+	$(INSTALL) -Dm644 CONTRIBUTORS.md "$(DESTDIR)$(GEN_DOCDIR)/CONTRIBUTORS.md"
+	@if [ "$(INSTALL_LICENSE)" = "1" ]; then \
+		$(INSTALL) -Dm644 LICENSE "$(DESTDIR)$(GEN_DOCDIR)/LICENSE"; \
+	fi
+
+uninstall-gen:
+	rm -f "$(DESTDIR)$(BINDIR)/$(GEN_BIN_NAME)"
+	rm -rf "$(DESTDIR)$(GEN_DATADIR)"
+	rm -rf "$(DESTDIR)$(GEN_DOCDIR)"
+	rm -f "$(DESTDIR)$(BASHCOMPDIR)/$(GEN_BIN_NAME)"
+	rm -f "$(DESTDIR)$(ZSHCOMPDIR)/_$(GEN_BIN_NAME)"
+	rm -f "$(DESTDIR)$(FISHCOMPDIR)/$(GEN_BIN_NAME).fish"
+	rm -f "$(DESTDIR)$(MANDIR)/man1/$(GEN_BIN_NAME).1" "$(DESTDIR)$(MANDIR)/man1/$(GEN_BIN_NAME).1.gz"
+
+deb-gen:
+	./packaging/deb/build.sh
+
+deb-clean:
+	rm -rf dist
+
 # --- Utilidades de mantenimiento ----------------------------------------------
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR)
@@ -182,9 +255,14 @@ help:
 	@echo "  all        Compila las utilidades y todas las apps en $(BIN_DIR)/"
 	@echo "  <app>      Compila únicamente la app especificada (p. ej. make ayuda)"
 	@echo "  utils      Compila únicamente la librería de utilidades ($(UTILS_LIB))"
-	@echo "  test       Compila y ejecuta los tests en $(TESTS_DIR)/"
-	@echo "  examples   Compila los ejemplos en $(EXAMPLES_DIR)/"
-	@echo "  list       Muestra las apps y utilidades detectadas automáticamente"
+	@echo "  test           Compila y ejecuta los tests en $(TESTS_DIR)/"
+	@echo "  test-gen       Compila y ejecuta únicamente los tests del motor de gen"
+	@echo "  examples       Compila los ejemplos en $(EXAMPLES_DIR)/"
+	@echo "  install-gen    Instala gen y sus assets en PREFIX=$(PREFIX) (soporta DESTDIR)"
+	@echo "  uninstall-gen  Desinstala gen de PREFIX=$(PREFIX)"
+	@echo "  deb-gen        Genera el paquete .deb de $(GEN_PKG_NAME) en dist/ usando packaging/deb/build.sh"
+	@echo "  deb-clean      Elimina los paquetes generados en dist/"
+	@echo "  list           Muestra las apps y utilidades detectadas automáticamente"
 	@echo "  clean      Elimina $(BUILD_DIR)/ y $(BIN_DIR)/"
 	@echo "  rebuild    Limpia y recompila todo"
 

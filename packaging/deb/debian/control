@@ -1,0 +1,22 @@
+Source: cbita-gen
+Section: devel
+Priority: optional
+Maintainer: Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/CBujeda/Cbita
+Vcs-Browser: https://github.com/CBujeda/Cbita
+Vcs-Git: https://github.com/CBujeda/Cbita.git
+
+Package: cbita-gen
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: template and project generator engine from Cbita
+ cbita-gen is a fast, declarative scaffolding tool from the Cbita CLI/TUI
+ suite. It generates individual source files, Makefiles, .gitignore files,
+ and complete project layouts using .tplb templates and .tplbg generators
+ discovered dynamically at runtime.
+ .
+ This package installs the `gen` executable along with its built-in templates
+ and generators, shell completions (Bash, Zsh, and Fish), and the manual page.

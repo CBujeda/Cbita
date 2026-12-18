@@ -1,6 +1,6 @@
 +++
-version = "0.0.1 : 05"
-date = "2026-12-11"
+version = "0.0.1 : 06"
+date = "2026-12-18"
 is_release = false
 stage = "pre beta"
 repo = "https://github.com/CBujeda/Cbita"
@@ -19,6 +19,12 @@ repo = "https://github.com/CBujeda/Cbita"
 
 # History
 
+
+## - 2026-12-18 (beta : 0.0.1 : 06)
+* packaging: Añadido sistema de empaquetado `.deb` modular con `debhelper` en `packaging/` (`packaging/common/` para autocompletado Bash/Zsh/Fish y página `man`, y `packaging/deb/` con `debian/` y `build.sh` que genera `dist/cbita-gen_*.deb` en entorno limpio y valida con `lintian`).
+* gen: Soporte para rutas de sistema (`/usr/share/cbita-gen/` y macro `CBITA_GEN_DATADIR`) en `template_loader` y `generator_loader`, manteniendo el funcionamiento local; el paquete `cbita-gen` instala el comando `gen`.
+* Makefile: Añadidos targets `install-gen`, `uninstall-gen`, `test-gen`, `deb-gen` y `deb-clean`, soporte de `DESTDIR`/`PREFIX`, respeto a flags de hardening y opciones `USE_PREBUILT_CLI11=0` / `USE_OPENSSL=0`.
+* cb: Añadido el módulo `cb pkg local` (`status` y `clean [--dry-run] [--yes] [--with-assets]`) para detectar y limpiar en `bin/` apps de Cbita ya instaladas en el sistema y regenerar los autocompletados locales.
 
 ## - 2026-12-12 (beta : 0.0.1 : 05)
 * Licencias y app publica

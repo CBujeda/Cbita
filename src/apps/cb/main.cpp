@@ -11,6 +11,7 @@
 #include "config/config_tui.hpp"
 #include "config/rc_manager.hpp"
 #include "config/rc_scanner.hpp"
+#include "pkg/pkg_cli.hpp"
 #include "utils/cliCompletion.hpp"
 #include "utils/exeInfo.hpp"
 #include "utils/licenseInfo.hpp"
@@ -31,6 +32,8 @@ void printHelp(std::string_view programName) {
               << "                          --rc <archivo> (repetible; por defecto todos los detectados)\n"
               << "  config --remove       Elimina el bloque gestionado por Cbita de los RC detectados\n"
               << "  status                Alias de 'config --status'\n"
+              << "  pkg local [status]    Detecta apps de bin/ duplicadas con el sistema\n"
+              << "  pkg local clean       Elimina de bin/ las apps de Cbita ya instaladas en el sistema\n"
               << "  version               Muestra versión, autoría y licencia (usa '--get' para comprobar actualizaciones)\n"
               << "  help                  Muestra esta ayuda\n";
 }
@@ -155,6 +158,7 @@ Utils::CliCompletion buildCompletion() {
     completion.addCommand(std::move(configDef));
 
     completion.addCommand("status", "Muestra los archivos RC detectados y el estado actual");
+    completion.addCommand(cb::pkg::buildPkgCompletion());
     completion.addCommand("version", "Muestra versión, autoría y licencia (o '--get' para comprobar actualizaciones)");
     completion.addCommand("help", "Muestra la ayuda");
     completion.addFlag("-h", "--help", "Muestra la ayuda");
@@ -186,6 +190,14 @@ int main(int argc, char* argv[]) {
 
     if (cmd == "status") {
         return printStatus(homeDir, binDir);
+    }
+
+    if (cmd == "pkg") {
+        std::vector<std::string_view> rest;
+        for (int i = 2; i < argc; ++i) {
+            rest.emplace_back(argv[i]);
+        }
+        return cb::pkg::handlePkgCommand(binDir, rest);
     }
     
     if (cmd == "config") {

@@ -47,6 +47,18 @@ fs::path templatesRootDir() {
         return srcFallback;
     }
 
+#ifdef CBITA_GEN_DATADIR
+    const fs::path configuredDataDir = fs::path(CBITA_GEN_DATADIR) / "templates";
+    if (isValidTemplatesDir(configuredDataDir)) {
+        return configuredDataDir;
+    }
+#endif
+
+    const fs::path shareFallback = exeDir.parent_path() / "share" / "cbita-gen" / "templates";
+    if (isValidTemplatesDir(shareFallback)) {
+        return shareFallback;
+    }
+
     return binAssets;
 }
 

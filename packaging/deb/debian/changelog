@@ -1,0 +1,5 @@
+cbita-gen (1.2.0-1) unstable; urgency=medium
+
+  * Initial Debian package release of cbita-gen (gen 1.2.0) from Cbita.
+
+ -- Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>  Fri, 18 Dec 2026 12:20:00 +0100

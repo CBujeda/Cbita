@@ -1,0 +1,25 @@
+#compdef gen
+
+_cbita_gen_complete() {
+    local app="${words[1]}"
+    local cword=$((CURRENT - 1))
+    local -a raw_lines descriptions
+    local want_files=0
+    local line
+    raw_lines=("${(@f)$("$app" --__complete-zsh "$cword" "${words[@]}" 2>/dev/null)}")
+    for line in "${raw_lines[@]}"; do
+        if [[ "$line" == "__CBITA_FILES__" ]]; then
+            want_files=1
+        elif [[ -n "$line" ]]; then
+            descriptions+=("$line")
+        fi
+    done
+    if (( ${#descriptions[@]} > 0 )); then
+        _describe 'comandos' descriptions
+    fi
+    if (( want_files == 1 )); then
+        _files
+    fi
+}
+
+_cbita_gen_complete "$@"

@@ -103,6 +103,18 @@ fs::path generatorsRootDir() {
         return srcFallback;
     }
 
+#ifdef CBITA_GEN_DATADIR
+    const fs::path configuredDataDir = fs::path(CBITA_GEN_DATADIR) / "generators";
+    if (isValidDir(configuredDataDir)) {
+        return configuredDataDir;
+    }
+#endif
+
+    const fs::path shareFallback = exeDir.parent_path() / "share" / "cbita-gen" / "generators";
+    if (isValidDir(shareFallback)) {
+        return shareFallback;
+    }
+
     return binAssets;
 }
 

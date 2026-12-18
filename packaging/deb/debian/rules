@@ -1,0 +1,35 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(MAKE) gen \
+		PREFIX=/usr \
+		GEN_PKG_NAME=cbita-gen \
+		GEN_BIN_NAME=gen \
+		USE_PREBUILT_CLI11=0 \
+		USE_OPENSSL=0
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	$(MAKE) test-gen \
+		PREFIX=/usr \
+		GEN_PKG_NAME=cbita-gen \
+		GEN_BIN_NAME=gen \
+		USE_PREBUILT_CLI11=0 \
+		USE_OPENSSL=0
+endif
+
+override_dh_auto_install:
+	$(MAKE) install-gen \
+		DESTDIR=$(CURDIR)/debian/cbita-gen \
+		PREFIX=/usr \
+		GEN_PKG_NAME=cbita-gen \
+		GEN_BIN_NAME=gen \
+		INSTALL_LICENSE=0
+
+override_dh_auto_clean:
+	$(MAKE) clean

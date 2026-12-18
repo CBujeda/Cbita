@@ -1,0 +1,108 @@
+.TH GEN 1 "December 2026" "cbita-gen 1.2.0" "User Commands"
+.SH NAME
+gen \- template (.tplb) and generator (.tplbg) engine from Cbita
+.SH SYNOPSIS
+.B gen
+.I command
+.RI [ arguments ...]
+.RB [ \-f | \-\-force ]
+.br
+.B gen
+.I file.ext
+.RB [ \-f | \-\-force ]
+.br
+.B gen
+.RB [ \-v | \-\-version ]
+.SH DESCRIPTION
+.B gen
+(packaged as
+.BR cbita-gen )
+is the file, Makefile, and project scaffolding tool from the Cbita CLI/TUI suite.
+It is driven by declarative
+.B .tplb
+template files and
+.B .tplbg
+generator definitions discovered dynamically at runtime.
+.PP
+Passing a filename directly (for example
+.BR "gen main.cpp" )
+automatically selects the matching generator by filename or extension.
+.SH COMMANDS
+.TP
+.B c, h, cpp, hpp, class, java, py, sh, html, css, js, md
+Generate individual source, header, script, web, or Markdown files.
+.TP
+.B file \fIfile.ext...\fR
+Detect and run the matching generator by filename or extension.
+.TP
+.B gitignore \fR[\fIlang...\fR]
+Generate a
+.I .gitignore
+tailored to the requested languages.
+.TP
+.B Makefile \fR[\fIlang...\fR]
+Generate a project
+.IR Makefile .
+.TP
+.B project \fItype[/variant]\fR [\fIname\fR]
+Generate a full project structure (aliases:
+.BR proyect ,
+.BR proyecto ).
+.TP
+.B generators
+List all detected
+.B .tplbg
+generators and their metadata.
+.TP
+.B templates
+List all available
+.B .tplb
+templates and their metadata.
+.TP
+.B pass \fR[\fIlength\fR]
+Generate a random password (default: 16 characters).
+.TP
+.B help
+Display detailed command help.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-force
+Overwrite existing files without aborting.
+.TP
+.BR \-h ", " \-\-help
+Show help information.
+.TP
+.BR \-v ", " \-\-version
+Display version, authorship, and license information.
+.TP
+.BI \-\-completion " shell"
+Print a dynamic shell completion script for
+.BR bash ,
+.BR zsh ,
+or
+.BR fish .
+.SH ENVIRONMENT
+.TP
+.B CBITA_GEN_TEMPLATES
+Override the directory containing
+.B .tplb
+template files.
+.TP
+.B CBITA_GEN_GENERATORS
+Override the directory containing
+.B .tplbg
+generator files.
+.SH FILES
+.TP
+.I /usr/share/cbita-gen/templates
+Default system-wide template directory.
+.TP
+.I /usr/share/cbita-gen/generators
+Default system-wide generator directory.
+.SH AUTHOR
+Written by Clara Bujeda Mu\(~noz and Cbita contributors.
+.SH COPYRIGHT
+Copyright \(co 2026 Clara Bujeda Mu\(~noz and contributors.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+.SH SEE ALSO
+Project homepage: <https://github.com/CBujeda/Cbita>
