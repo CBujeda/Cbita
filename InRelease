@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64
+Codename: stable
+Date: Wed, 23 Dec 2026 06:07:54 +0000
+Description: APT repository for Cbita packages
+Label: Cbita APT Repository
+Origin: Cbita
+Suite: stable
+MD5Sum:
+ 124168404e6c6e37b089a1ab0dcbd842             2971 Packages
+ 862c1b458c035808edcd063a7cba697f              934 Packages.gz
+ f0a01b528268ffddbd08386bcc71ad10              179 Release
+SHA1:
+ a8be9658cd866db946f5aedbf041c03ee6c05d13             2971 Packages
+ d4a2c0d5d8ac8733cf0c4a059da5376f8cd5b8e5              934 Packages.gz
+ 7ee3e020915e9e8a16ff712e88bfb874aa97ca70              179 Release
+SHA256:
+ a237016d5c4d954a736e459d6248377a82d75438803f1805f7aadd0bb7233286             2971 Packages
+ dbf1c795c5bf02b3e198c4eab440a776e417682378354ff0248d986f8603ce7a              934 Packages.gz
+ 2842f6d8604ce924a70fb9b477959eaaa556a8827ac8b26765176766dd8f632a              179 Release
+SHA512:
+ 1fd7b8036628d3d6aaea3bd646de023b1248e74d12f2ab4abef9a1a2d3f5fa3fa28e19321f37cd33554a672be1d42cf30316932f59c64b9b4097b16def7c2f04             2971 Packages
+ 0bbb8274d2167b8c5a739adf62268db5014372a8c05fb9816fd530b39cb3b7acc7889d49fed0b60bb88a106cc98ae0cc4d906cf03c91177cb6be607df2875e13              934 Packages.gz
+ 404ace05ed3dfb13a390fb29786be93ca551024f119a6d317982973da55b29fdb65e20416f04ebaf97637a4267208f5a3e62cb7af384980a4eed9f2f4bcd9ebc              179 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE9W8b3QCwWkPE+8Yo0A1i9rNuw4IFAmsrZTsACgkQ0A1i9rNu
+w4LKFg//XbAqDLLtBQCPvFrfmAHBhCpsEnWOarIdb4bwKxAMjD+8fMk51D1AKcev
+0xZvfFn+zsVvUOPCAH+Qb8Sy7yefYGm1V+eTuke/9q0bModi4Es/G/rou+DovjQj
+L2iBrC2OfLxQPg5aNJti2LjC99KjJZ7rZGhEp92QOrtC2tTfijAbNL64oRoLvOT+
+YWrmd+wyMDNBqMDBeX9MFY1cwhHCTAKc81NbOgNWVe2zgjypxUyTVJuhd6n/q9XX
+nkiXuL/KIHd0g/c5CKxgs93nVH2Exao4LxuZNbnXvgvM1nwK3Epux9KRrEX8NR90
+0RUzqgsUDh91IQOWKRjmKT4LxvYOjqwE9+MRU7Cd9sM8JEgktFH3YhSURsOhI+E0
+vp7T11rlUSXz9IrEPa2jAzimqSG8ZC/ihf/+RAP9OYiYF0QifpuI6rdvyV/EGFsW
+JXHYfnsgd3oDKdvmAzd7NTLMRe9we8S9yAUTxUh4bHFAlc6PCTJTr+u9zNYJNehu
+Rymvgx8u32/Etx+vFJhJrU4flhsSI3nDPt649J/8zzV7MJ4gaJ/WFTj59z1Ol1T5
+5E48drSts+nfX8f6DMm++YwcLuacFwuRCLLhL/0/Xulq2NCG3bNdaJZNEj3CjXmB
+gPnaJ7G/m4INXy4DX5DVHMtdcPZ0XSFzMHknwnHoVZACWISReVw=
+=wbyi
+-----END PGP SIGNATURE-----

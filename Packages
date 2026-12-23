@@ -1,0 +1,70 @@
+Package: cbita-gen
+Version: 1.2.0-1
+Architecture: amd64
+Maintainer: Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>
+Installed-Size: 621
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)
+Filename: pool/cbita-gen_1.2.0-1_amd64.deb
+Size: 217980
+MD5sum: d88cf24f9f62acb36d882cce26d919dc
+SHA1: 5b643248ac14cc0e3845f5de9ad0cc3ae41c2bbb
+SHA256: c8a3ace61fc4d674e4f82622b25e88a65704d1edd3ec40518cf4be8bf390ea52
+Section: devel
+Priority: optional
+Homepage: https://github.com/CBujeda/Cbita
+Description: template and project generator engine from Cbita
+ cbita-gen is a fast, declarative scaffolding tool from the Cbita CLI/TUI
+ suite. It generates individual source files, Makefiles, .gitignore files,
+ and complete project layouts using .tplb templates and .tplbg generators
+ discovered dynamically at runtime.
+ .
+ This package installs the `gen` executable along with its built-in templates
+ and generators, shell completions (Bash, Zsh, and Fish), and the manual page.
+
+Package: cbita-gen
+Version: 1.2.0-2
+Architecture: amd64
+Maintainer: Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>
+Installed-Size: 624
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)
+Filename: pool/cbita-gen_1.2.0-2_amd64.deb
+Size: 218570
+MD5sum: cc976f30890233c29138ed32a3c8aecd
+SHA1: 41a0ad6d1ad1d36f3d624ebf094396dc6acc9358
+SHA256: 939d6683ce15c4fb3478a3a4231dd6adb99143a2a974fcaaff03bf2bbe2f7b4b
+Section: devel
+Priority: optional
+Homepage: https://github.com/CBujeda/Cbita
+Description: template and project generator engine from Cbita
+ cbita-gen is a fast, declarative scaffolding tool from the Cbita CLI/TUI
+ suite. It generates individual source files, Makefiles, .gitignore files,
+ and complete project layouts using .tplb templates and .tplbg generators
+ discovered dynamically at runtime.
+ .
+ This package installs the `gen` executable along with its built-in templates
+ and generators, shell completions (Bash, Zsh, and Fish), and the manual page.
+
+Package: cbita-gen
+Version: 1.2.1-1
+Architecture: amd64
+Maintainer: Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>
+Installed-Size: 676
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)
+Filename: pool/cbita-gen_1.2.1-1_amd64.deb
+Size: 231334
+MD5sum: dfa35be3d971fa7c4462861c8a87d80b
+SHA1: 2974e939f23835992161e1057d6b86cdbafc4c20
+SHA256: 72e5c0c4682effb74c893f23480689699a579fdf774db0787c2c651f220b00d2
+Section: devel
+Priority: optional
+Homepage: https://github.com/CBujeda/Cbita
+Description: template and project generator engine from Cbita
+ cbita-gen is a fast, declarative scaffolding tool from the Cbita CLI/TUI
+ suite. It generates individual source files, Makefiles, .gitignore files,
+ and complete project layouts using .tplb templates and .tplbg generators
+ discovered dynamically at runtime.
+ .
+ This package installs the `gen` executable along with its built-in templates
+ and generators, shell completions (Bash, Zsh, and Fish), the manual page,
+ and the cbita-gen AI agent skill.
+
