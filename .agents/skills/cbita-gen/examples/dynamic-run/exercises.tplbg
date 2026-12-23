@@ -1,0 +1,28 @@
+@tplbg id=cpp/exercises; kind=project; lang=cpp; variant=exercises; desc=C++ project with N exercise subfolders generated in a loop
+
+[use]
+cpp/main
+
+[run]
+int total = 3;
+if (ARG_COUNT >= 1) {
+    total = to_int(ARG_0, 3);
+}
+
+// Clamp range for safety
+if (total < 1) {
+    total = 1;
+} else if (total > 20) {
+    total = 20;
+}
+
+for (int i = 0; i < total; i++) {
+    string num = to_string(i + 1);
+    string sub = "ejercicios/ej" + num;
+    dir(sub);
+
+    file(sub + "/main.cpp", "cpp/main", GREETING = "Exercise " + num + " of " + PROJECT_NAME);
+    use_in(sub, "cpp/class", TARGET = "Ejercicio" + num);
+}
+
+next_step("Inspect generated exercises under ejercicios/ej1..ej" + to_string(total));

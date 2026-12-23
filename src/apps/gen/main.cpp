@@ -84,7 +84,7 @@ int main(int argc, char* argv[]) {
 
     std::string_view requested = argv[1];
     if (requested == "-v" || requested == "--version") {
-        Utils::License::printVersionNotice("gen", "1.2.0");
+        Utils::License::printVersionNotice("gen", "1.2.1");
         return 0;
     }
     std::vector<std::string_view> remainingArgs;

@@ -1,0 +1,7 @@
+@tplb id=rust/cargo; lang=toml; ext=.toml; role=project_config; desc=Cargo.toml manifest
+[package]
+name = "{{PROJECT_NAME}}"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

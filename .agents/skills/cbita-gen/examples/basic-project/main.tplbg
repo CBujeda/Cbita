@@ -1,0 +1,16 @@
+@tplbg id=rust/main; kind=project; lang=rust; variant=main; aliases=rs; desc=Minimal Rust project with Cargo
+
+[dirs]
+src
+tests
+docs
+
+[files]
+Cargo.toml     <- rust/cargo  PROJECT_NAME={{PROJECT_NAME}}
+src/main.rs    <- @empty
+tests/.gitkeep <- @empty
+docs/.gitkeep  <- @empty
+
+[next_steps]
+cargo build
+cargo run

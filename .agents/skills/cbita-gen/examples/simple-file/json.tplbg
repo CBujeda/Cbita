@@ -1,0 +1,4 @@
+@tplbg id=data/json; kind=file; cmd=json; ext=.json; default_ext=.json; desc=Generate a base JSON file
+
+[run]
+file(TARGET, "data/json", STEM = STEM);

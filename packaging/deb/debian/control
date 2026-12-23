@@ -19,4 +19,5 @@ Description: template and project generator engine from Cbita
  discovered dynamically at runtime.
  .
  This package installs the `gen` executable along with its built-in templates
- and generators, shell completions (Bash, Zsh, and Fish), and the manual page.
+ and generators, shell completions (Bash, Zsh, and Fish), the manual page,
+ and the cbita-gen AI agent skill.

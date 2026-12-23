@@ -1,3 +1,12 @@
+cbita-gen (1.2.1-1) unstable; urgency=medium
+
+  * Bundle the multi-agent cbita-gen AI skill under
+    /usr/share/cbita-gen/skills/cbita-gen/ (SKILL.md, detect_gen.sh,
+    link_skill.sh, references, and examples).
+  * Bump gen version to 1.2.1 and document the installed skill in gen(1).
+
+ -- Clara Bujeda Muñoz <clarabujedamunoz@gmail.com>  Wed, 23 Dec 2026 07:00:33 +0100
+
 cbita-gen (1.2.0-2) unstable; urgency=medium
 
   * Anchor /bin/, /build/, and /dist/ in .gitignore so

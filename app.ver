@@ -1,6 +1,6 @@
 +++
-version = "0.0.1 : 06"
-date = "2026-12-18"
+version = "0.0.1 : 07"
+date = "2026-12-23"
 is_release = false
 stage = "pre beta"
 repo = "https://github.com/CBujeda/Cbita"
@@ -10,7 +10,7 @@ repo = "https://github.com/CBujeda/Cbita"
 # Commands
 - cb          v0.0.1
 - ayuda       v0.1.0
-- gen         v1.2.0
+- gen         v1.2.1
 - game        v0.1.2
 
 # Libs
@@ -19,6 +19,10 @@ repo = "https://github.com/CBujeda/Cbita"
 
 # History
 
+
+## - 2026-12-23 (beta : 0.0.1 : 07)
+* gen: Añadida la skill multi-agente `cbita-gen` (`.agents/skills/cbita-gen/`) con detección automática de instalación (`detect_gen.sh`), enlazado a múltiples apps de IA (`link_skill.sh`), referencias de uso/`.tplb`/`.tplbg` y ejemplos verificados.
+* packaging: Incluida la skill `cbita-gen` en `make install-gen` y en el paquete `.deb` (`/usr/share/cbita-gen/skills/cbita-gen/`), y actualizada la versión de `cbita-gen` a `1.2.1-1`.
 
 ## - 2026-12-18 (beta : 0.0.1 : 06)
 * packaging: Añadido sistema de empaquetado `.deb` modular con `debhelper` en `packaging/` (`packaging/common/` para autocompletado Bash/Zsh/Fish y página `man`, y `packaging/deb/` con `debian/` y `build.sh` que genera `dist/cbita-gen_*.deb` en entorno limpio y valida con `lintian`).

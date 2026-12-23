@@ -1,0 +1,6 @@
+@tplb id=data/json; lang=json; ext=.json; role=config; desc=Base JSON configuration file
+{
+  "name": "{{STEM}}",
+  "version": "1.0.0",
+  "enabled": true
+}

@@ -73,6 +73,7 @@ GEN_PKG_NAME     ?= cbita-gen
 GEN_BIN_NAME     ?= gen
 GEN_DATADIR      ?= $(DATADIR)/$(GEN_PKG_NAME)
 GEN_DOCDIR       ?= $(DOCDIR)/$(GEN_PKG_NAME)
+GEN_SKILL_SRC_DIR ?= .agents/skills/cbita-gen
 INSTALL_LICENSE  ?= 1
 
 UTILS_LIB := $(BUILD_DIR)/libcbita_utils.a
@@ -205,6 +206,12 @@ install-gen: gen
 		-exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(GEN_DATADIR)/templates/{}' \;
 	@cd $(GEN_GEN_SRC_DIR) && find . -type f -name '*.tplbg' \
 		-exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(GEN_DATADIR)/generators/{}' \;
+	@if [ -d "$(GEN_SKILL_SRC_DIR)" ]; then \
+		(cd "$(GEN_SKILL_SRC_DIR)" && find . -type f -name '*.sh' \
+			-exec $(INSTALL) -Dm755 '{}' '$(DESTDIR)$(GEN_DATADIR)/skills/cbita-gen/{}' \; && \
+		find . -type f ! -name '*.sh' \
+			-exec $(INSTALL) -Dm644 '{}' '$(DESTDIR)$(GEN_DATADIR)/skills/cbita-gen/{}' \;); \
+	fi
 	@if [ -f packaging/common/completions/gen.bash ]; then \
 		$(INSTALL) -Dm644 packaging/common/completions/gen.bash "$(DESTDIR)$(BASHCOMPDIR)/$(GEN_BIN_NAME)"; \
 	fi
